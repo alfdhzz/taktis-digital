@@ -31,8 +31,9 @@ const securityHeaders = [
       "script-src 'self' 'unsafe-eval' 'unsafe-inline'",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' https://fonts.gstatic.com data:",
-      "img-src 'self' data: https:",
-      "connect-src 'self' https:",
+      "img-src 'self' data: https: blob:",
+      "connect-src 'self' https: blob:",
+      "object-src 'self' blob:",
       "frame-ancestors 'none'",
     ].join('; '),
   },
@@ -46,11 +47,11 @@ const nextConfig = {
   async headers() {
     return [
       {
-        source: '/:path*',
+        source: '/((?!dokumen/).*)',
         headers: securityHeaders,
       },
       {
-        source: '/dokumen/:file*.pdf',
+        source: '/dokumen/:path*',
         headers: [
           {
             key: 'Content-Type',
@@ -58,7 +59,23 @@ const nextConfig = {
           },
           {
             key: 'Content-Disposition',
-            value: 'attachment; filename="Daftar-Harga-Taktis-Digital.pdf"',
+            value: 'inline; filename="Daftar-Harga-Taktis-Digital.pdf"',
+          },
+          {
+            key: 'X-Content-Type-Options',
+            value: 'nosniff',
+          },
+          {
+            key: 'X-Frame-Options',
+            value: 'SAMEORIGIN',
+          },
+          {
+            key: 'Referrer-Policy',
+            value: 'strict-origin-when-cross-origin',
+          },
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=3600, must-revalidate',
           },
         ],
       },

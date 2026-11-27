@@ -1,7 +1,7 @@
 'use client';
 
-import React from 'react';
-import { CheckCircle2, ArrowRight, Sparkles, CreditCard, FolderCheck, FileDown } from 'lucide-react';
+import React, { useState } from 'react';
+import { CheckCircle2, ArrowRight, Sparkles, CreditCard, FolderCheck, FileDown, Loader2 } from 'lucide-react';
 
 const PRICELIST_PDF_PATH = '/dokumen/Daftar-Harga-Taktis-Digital.pdf';
 const PRICELIST_PDF_FILENAME = 'Daftar-Harga-Taktis-Digital.pdf';
@@ -71,6 +71,50 @@ const PRICING_PLANS: PricingCard[] = [
 ];
 
 export default function Pricing() {
+  const [isDownloading, setIsDownloading] = useState(false);
+
+  const handleDownloadPdf = async (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const ua = typeof navigator !== 'undefined' ? navigator.userAgent : '';
+    const isIOS =
+      /iPad|iPhone|iPod/.test(ua) ||
+      (typeof navigator !== 'undefined' && navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+    // Di iOS (Safari, Chrome iOS, WhatsApp/Instagram WebView), biarkan link membuka PDF
+    // secara native di tab baru agar pengguna dapat langsung melihat & simpan ke File tanpa error WebKit.
+    if (isIOS) {
+      return;
+    }
+
+    e.preventDefault();
+    if (isDownloading) return;
+
+    try {
+      setIsDownloading(true);
+      const response = await fetch(PRICELIST_PDF_PATH, { cache: 'no-cache' });
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+      const rawBlob = await response.blob();
+      const pdfBlob = new Blob([rawBlob], { type: 'application/pdf' });
+      const blobUrl = window.URL.createObjectURL(pdfBlob);
+
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.download = PRICELIST_PDF_FILENAME;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      window.setTimeout(() => {
+        window.URL.revokeObjectURL(blobUrl);
+      }, 10000);
+    } catch {
+      window.open(PRICELIST_PDF_PATH, '_blank', 'noopener,noreferrer');
+    } finally {
+      setIsDownloading(false);
+    }
+  };
+
   return (
     <section id="paket-harga" className="py-20 md:py-28 bg-surface-bg border-b border-surface-border scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -92,11 +136,17 @@ export default function Pricing() {
           <div className="shrink-0">
             <a
               href={PRICELIST_PDF_PATH}
-              download={PRICELIST_PDF_FILENAME}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={handleDownloadPdf}
               className="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-5 py-3.5 rounded-xl bg-surface-card hover:bg-surface-cardHover text-white border border-brand-400/40 hover:border-brand-300 text-sm font-bold shadow-subtle transition-all duration-150 hover:-translate-y-0.5 active:translate-y-0 group"
             >
-              <FileDown className="w-4 h-4 text-brand-300 group-hover:text-white transition-colors shrink-0" />
-              <span>Download Daftar Harga (PDF)</span>
+              {isDownloading ? (
+                <Loader2 className="w-4 h-4 text-brand-300 animate-spin shrink-0" />
+              ) : (
+                <FileDown className="w-4 h-4 text-brand-300 group-hover:text-white transition-colors shrink-0" />
+              )}
+              <span>{isDownloading ? 'Mengunduh PDF...' : 'Download Daftar Harga (PDF)'}</span>
             </a>
           </div>
         </div>
@@ -217,11 +267,17 @@ export default function Pricing() {
             </p>
             <a
               href={PRICELIST_PDF_PATH}
-              download={PRICELIST_PDF_FILENAME}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={handleDownloadPdf}
               className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-surface-dark hover:bg-white text-brand-200 hover:text-brand-950 border border-surface-border text-xs font-bold transition-all duration-150 shrink-0"
             >
-              <FileDown className="w-4 h-4 shrink-0" />
-              <span>Unduh Katalog Harga (.PDF)</span>
+              {isDownloading ? (
+                <Loader2 className="w-4 h-4 animate-spin shrink-0" />
+              ) : (
+                <FileDown className="w-4 h-4 shrink-0" />
+              )}
+              <span>{isDownloading ? 'Mengunduh PDF...' : 'Unduh Katalog Harga (.PDF)'}</span>
             </a>
           </div>
         </div>
