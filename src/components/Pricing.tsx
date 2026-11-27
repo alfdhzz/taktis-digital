@@ -1,7 +1,10 @@
 'use client';
 
 import React from 'react';
-import { CheckCircle2, ArrowRight, Sparkles, CreditCard, FolderCheck } from 'lucide-react';
+import { CheckCircle2, ArrowRight, Sparkles, CreditCard, FolderCheck, FileDown } from 'lucide-react';
+
+const PRICELIST_PDF_PATH = '/dokumen/Daftar-Harga-Taktis-Digital.pdf';
+const PRICELIST_PDF_FILENAME = 'Daftar-Harga-Taktis-Digital.pdf';
 
 interface PricingCard {
   id: string;
@@ -73,16 +76,29 @@ export default function Pricing() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="max-w-3xl mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-surface-card border border-surface-border text-brand-300 text-xs font-semibold uppercase tracking-wider mb-3">
-            Pilihan Investasi
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-surface-card border border-surface-border text-brand-300 text-xs font-semibold uppercase tracking-wider mb-3">
+              Pilihan Investasi
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4 font-heading">
+              Paket Harga Transparan Sesuai Kebutuhan Bisnis Anda.
+            </h2>
+            <p className="text-base sm:text-lg text-brand-200/90 leading-relaxed">
+              Investasi pasti tanpa biaya tersembunyi. Dapatkan website berkecepatan tinggi, tampilan human-crafted berstandar profesional, dan dukungan teknis terpercaya.
+            </p>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4 font-heading">
-            Paket Harga Transparan Sesuai Kebutuhan Bisnis Anda.
-          </h2>
-          <p className="text-base sm:text-lg text-brand-200/90 leading-relaxed">
-            Investasi pasti tanpa biaya tersembunyi. Dapatkan website berkecepatan tinggi, tampilan human-crafted berstandar profesional, dan dukungan teknis terpercaya.
-          </p>
+
+          <div className="shrink-0">
+            <a
+              href={PRICELIST_PDF_PATH}
+              download={PRICELIST_PDF_FILENAME}
+              className="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-5 py-3.5 rounded-xl bg-surface-card hover:bg-surface-cardHover text-white border border-brand-400/40 hover:border-brand-300 text-sm font-bold shadow-subtle transition-all duration-150 hover:-translate-y-0.5 active:translate-y-0 group"
+            >
+              <FileDown className="w-4 h-4 text-brand-300 group-hover:text-white transition-colors shrink-0" />
+              <span>Download Daftar Harga (PDF)</span>
+            </a>
+          </div>
         </div>
 
         {/* Pricing Cards Grid (3 Columns on Desktop, 1 Column on Mobile) */}
@@ -192,6 +208,21 @@ export default function Pricing() {
               </div>
             </div>
 
+          </div>
+
+          {/* Bar Unduh Dokumen Katalog PDF */}
+          <div className="mt-6 pt-5 border-t border-surface-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p className="text-xs text-brand-200/90">
+              Butuh dokumen penawaran resmi untuk dibagikan ke rekan bisnis atau diskusi tim internal?
+            </p>
+            <a
+              href={PRICELIST_PDF_PATH}
+              download={PRICELIST_PDF_FILENAME}
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-surface-dark hover:bg-white text-brand-200 hover:text-brand-950 border border-surface-border text-xs font-bold transition-all duration-150 shrink-0"
+            >
+              <FileDown className="w-4 h-4 shrink-0" />
+              <span>Unduh Katalog Harga (.PDF)</span>
+            </a>
           </div>
         </div>
 

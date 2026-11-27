@@ -49,6 +49,19 @@ const nextConfig = {
         source: '/:path*',
         headers: securityHeaders,
       },
+      {
+        source: '/dokumen/:file*.pdf',
+        headers: [
+          {
+            key: 'Content-Type',
+            value: 'application/pdf',
+          },
+          {
+            key: 'Content-Disposition',
+            value: 'attachment; filename="Daftar-Harga-Taktis-Digital.pdf"',
+          },
+        ],
+      },
     ];
   },
 };
