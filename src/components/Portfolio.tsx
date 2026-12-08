@@ -110,7 +110,7 @@ export default function Portfolio() {
                 </div>
 
                 <a
-                  href={getWhatsAppUrl(`Halo Taktis Digital, saya tertarik dengan portofolio ${item.title}. Bisa diskusikan solusi serupa untuk bisnis saya?`)}
+                  href={getWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-between w-full text-xs font-semibold text-brand-300 hover:text-white transition-colors group-hover:underline"

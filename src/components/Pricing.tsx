@@ -1,7 +1,15 @@
 'use client';
 
 import React, { useState } from 'react';
-import { CheckCircle2, ArrowRight, Sparkles, CreditCard, FolderCheck, FileDown, Loader2 } from 'lucide-react';
+import {
+  CheckCircle2,
+  ArrowRight,
+  Sparkles,
+  CreditCard,
+  FolderCheck,
+  FileDown,
+  Loader2,
+} from 'lucide-react';
 
 const PRICELIST_PDF_PATH = '/dokumen/Daftar-Harga-Taktis-Digital.pdf';
 const PRICELIST_PDF_FILENAME = 'Daftar-Harga-Taktis-Digital.pdf';
@@ -13,12 +21,13 @@ interface PricingCard {
   popular?: boolean;
   subtitle: string;
   price: string;
+  priceNote?: string;
   features: string[];
   ctaLabel: string;
   waLink: string;
 }
 
-const PRICING_PLANS: PricingCard[] = [
+const WEBSITE_PRICING_PLANS: PricingCard[] = [
   {
     id: 'starter',
     name: 'Paket Starter — Landing Page',
@@ -70,6 +79,142 @@ const PRICING_PLANS: PricingCard[] = [
   },
 ];
 
+const MEDSOS_BUNDLING_PLANS: PricingCard[] = [
+  {
+    id: 'medsos-only',
+    name: 'Kelola Medsos Saja',
+    subtitle: 'Cocok untuk bisnis yang ingin tampilan Instagram/TikTok rapi dan aktif tanpa ribet.',
+    price: 'Rp500.000 / bulan',
+    features: [
+      '8–10 konten Feed per bulan (Instagram / TikTok)',
+      'Desain grafis rapi selaras identitas brand',
+      'Penulisan caption menarik & riset hashtag',
+      'Penjadwalan upload konten secara rutin',
+      'Bahan foto/video mentah dikirim dari klien',
+    ],
+    ctaLabel: 'Pilih Kelola Medsos',
+    waLink:
+      'https://wa.me/6287804054071?text=Halo%20Taktis%20Digital%2C%20saya%20tertarik%20dengan%20paket%20Kelola%20Medsos%20Saja%20(Rp500rb%2Fbulan).',
+  },
+  {
+    id: 'bundling-umkm',
+    name: 'Bundling UMKM (Website + Medsos)',
+    badge: 'Hemat UMKM',
+    popular: true,
+    subtitle: 'Cocok untuk UMKM atau usaha baru yang ingin website sekaligus medsos langsung aktif.',
+    price: 'Mulai Rp1.100.000',
+    priceNote: '(Sudah termasuk kelola medsos bulan ke-1, lanjut Rp500rb/bln)',
+    features: [
+      '1 Halaman Website Landing Page responsif',
+      'Gratis domain (.my.id) & server aktif 1 tahun',
+      '8 konten Feed medsos (desain + caption + posting)',
+      'Tombol terhubung langsung ke WhatsApp & Medsos',
+      'Selesai dalam 3–5 hari kerja + 2x revisi',
+    ],
+    ctaLabel: 'Pilih Bundling UMKM',
+    waLink:
+      'https://wa.me/6287804054071?text=Halo%20Taktis%20Digital%2C%20saya%20tertarik%20dengan%20Paket%20Bundling%20UMKM%20(Website%20Starter%20%2B%20Kelola%20Medsos).',
+  },
+  {
+    id: 'bundling-bisnis',
+    name: 'Bundling Bisnis (Company Profile + Medsos)',
+    subtitle: 'Cocok untuk perusahaan, klinik, atau instansi yang ingin terima beres digital.',
+    price: 'Mulai Rp2.300.000',
+    priceNote: '(Sudah termasuk kelola medsos bulan ke-1, lanjut Rp600rb/bln)',
+    features: [
+      'Website Company Profile lengkap (4–6 halaman)',
+      'Gratis domain (.com) & keamanan SSL 1 tahun',
+      '8–10 konten Feed medsos (desain + caption + posting)',
+      'Termasuk update ringan & pemantauan website rutin',
+      'Terdaftar di Google (SEO Dasar) + Google Maps',
+    ],
+    ctaLabel: 'Pilih Bundling Bisnis',
+    waLink:
+      'https://wa.me/6287804054071?text=Halo%20Taktis%20Digital%2C%20saya%20tertarik%20dengan%20Paket%20Bundling%20Bisnis%20(Company%20Profile%20%2B%20Kelola%20Medsos).',
+  },
+];
+
+function PricingCardsGrid({ plans }: { plans: PricingCard[] }) {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+      {plans.map((plan) => (
+        <div
+          key={plan.id}
+          className={`flex flex-col justify-between rounded-2xl p-7 transition-all duration-200 ${
+            plan.popular
+              ? 'relative bg-gradient-to-b from-surface-card to-surface-dark border-2 border-brand-400 shadow-elevated md:-translate-y-2'
+              : 'bg-surface-card border border-surface-border shadow-subtle hover:border-brand-400/50 hover:bg-surface-cardHover hover:-translate-y-1'
+          }`}
+        >
+          {plan.popular && plan.badge && (
+            <div className="absolute -top-3.5 right-6 bg-brand-400 text-brand-950 text-xs font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider shadow-sm flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>{plan.badge}</span>
+            </div>
+          )}
+
+          <div>
+            {/* Plan Title & Subtitle */}
+            <h3 className="text-xl font-bold text-white mb-2 font-heading leading-snug">
+              {plan.name}
+            </h3>
+            <p className="text-xs text-brand-200/80 leading-relaxed mb-6 min-h-[36px]">
+              {plan.subtitle}
+            </p>
+
+            {/* Price Display */}
+            <div className="p-4 rounded-xl bg-surface-dark border border-surface-border mb-6">
+              <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">
+                Estimasi Investasi
+              </span>
+              <span className="block text-2xl sm:text-3xl font-extrabold text-white font-heading tracking-tight">
+                {plan.price}
+              </span>
+              {plan.priceNote && (
+                <span className="block text-[11px] text-brand-200/85 mt-1.5 leading-snug">
+                  {plan.priceNote}
+                </span>
+              )}
+            </div>
+
+            {/* Features List */}
+            <div className="pt-2 mb-8">
+              <h4 className="text-[11px] font-semibold uppercase tracking-wider text-brand-300 mb-3.5">
+                Fasilitas & Fitur:
+              </h4>
+              <ul className="space-y-3">
+                {plan.features.map((feature, idx) => (
+                  <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                    <span className="leading-snug">{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* CTA Button */}
+          <div className="pt-4 border-t border-surface-border">
+            <a
+              href={plan.waLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`flex items-center justify-center gap-2 w-full py-3.5 px-4 rounded-xl text-sm font-bold transition-all duration-150 ${
+                plan.popular
+                  ? 'bg-white hover:bg-brand-50 text-brand-950 shadow-subtle hover:-translate-y-0.5 active:translate-y-0'
+                  : 'bg-surface-dark hover:bg-white hover:text-brand-950 text-white border border-surface-border'
+              }`}
+            >
+              <span>{plan.ctaLabel}</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function Pricing() {
   const [isDownloading, setIsDownloading] = useState(false);
 
@@ -79,8 +224,6 @@ export default function Pricing() {
       /iPad|iPhone|iPod/.test(ua) ||
       (typeof navigator !== 'undefined' && navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
-    // Di iOS (Safari, Chrome iOS, WhatsApp/Instagram WebView), biarkan link membuka PDF
-    // secara native di tab baru agar pengguna dapat langsung melihat & simpan ke File tanpa error WebKit.
     if (isIOS) {
       return;
     }
@@ -118,8 +261,8 @@ export default function Pricing() {
   return (
     <section id="paket-harga" className="py-20 md:py-28 bg-surface-bg border-b border-surface-border scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
+
+        {/* Section Header (Bagian 1: Paket Pembuatan Website) */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-6">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-surface-card border border-surface-border text-brand-300 text-xs font-semibold uppercase tracking-wider mb-3">
@@ -151,83 +294,30 @@ export default function Pricing() {
           </div>
         </div>
 
-        {/* Pricing Cards Grid (3 Columns on Desktop, 1 Column on Mobile) */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
-          {PRICING_PLANS.map((plan) => (
-            <div
-              key={plan.id}
-              className={`flex flex-col justify-between rounded-2xl p-7 transition-all duration-200 ${
-                plan.popular
-                  ? 'relative bg-gradient-to-b from-surface-card to-surface-dark border-2 border-brand-400 shadow-elevated md:-translate-y-2'
-                  : 'bg-surface-card border border-surface-border shadow-subtle hover:border-brand-400/50 hover:bg-surface-cardHover hover:-translate-y-1'
-              }`}
-            >
-              {plan.popular && (
-                <div className="absolute -top-3.5 right-6 bg-brand-400 text-brand-950 text-xs font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider shadow-sm flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>{plan.badge}</span>
-                </div>
-              )}
+        {/* Bagian 1: 3 Kartu Paket Pembuatan Website */}
+        <PricingCardsGrid plans={WEBSITE_PRICING_PLANS} />
 
-              <div>
-                {/* Plan Title & Subtitle */}
-                <h3 className="text-xl font-bold text-white mb-2 font-heading leading-snug">
-                  {plan.name}
-                </h3>
-                <p className="text-xs text-brand-200/80 leading-relaxed mb-6 min-h-[36px]">
-                  {plan.subtitle}
-                </p>
-
-                {/* Price Display */}
-                <div className="p-4 rounded-xl bg-surface-dark border border-surface-border mb-6">
-                  <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">
-                    Estimasi Investasi
-                  </span>
-                  <span className="text-2xl sm:text-3xl font-extrabold text-white font-heading tracking-tight">
-                    {plan.price}
-                  </span>
-                </div>
-
-                {/* Features List */}
-                <div className="pt-2 mb-8">
-                  <h4 className="text-[11px] font-semibold uppercase tracking-wider text-brand-300 mb-3.5">
-                    Fasilitas & Fitur:
-                  </h4>
-                  <ul className="space-y-3">
-                    {plan.features.map((feature, idx) => (
-                      <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                        <span className="leading-snug">{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              {/* CTA Button */}
-              <div className="pt-4 border-t border-surface-border">
-                <a
-                  href={plan.waLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`flex items-center justify-center gap-2 w-full py-3.5 px-4 rounded-xl text-sm font-bold transition-all duration-150 ${
-                    plan.popular
-                      ? 'bg-white hover:bg-brand-50 text-brand-950 shadow-subtle hover:-translate-y-0.5 active:translate-y-0'
-                      : 'bg-surface-dark hover:bg-white hover:text-brand-950 text-white border border-surface-border'
-                  }`}
-                >
-                  <span>{plan.ctaLabel}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </a>
-              </div>
+        {/* Bagian 2: Sub-section Paket Pengelolaan Medsos & Bundling Hemat */}
+        <div className="mt-20 pt-16 border-t border-surface-border">
+          <div className="max-w-3xl mb-14">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-surface-card border border-surface-border text-brand-300 text-xs font-semibold uppercase tracking-wider mb-3">
+              Sosial Media & Paket Hemat
             </div>
-          ))}
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-3 font-heading">
+              Paket Pengelolaan Medsos & Bundling Hemat
+            </h3>
+            <p className="text-sm sm:text-base text-brand-200/90 leading-relaxed">
+              Solusi praktis terima beres untuk menjaga kehadiran digital bisnis Anda tetap aktif, konsisten, dan selaras antara website resmi dengan media sosial.
+            </p>
+          </div>
+
+          <PricingCardsGrid plans={MEDSOS_BUNDLING_PLANS} />
         </div>
 
-        {/* Catatan Transparan di Bawah Kartu Paket */}
-        <div className="mt-12 p-6 sm:p-7 rounded-2xl bg-surface-card border border-surface-border shadow-subtle">
+        {/* Bagian 3: Catatan Transparan di Bawah Kartu Paket */}
+        <div className="mt-14 p-6 sm:p-7 rounded-2xl bg-surface-card border border-surface-border shadow-subtle">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            
+
             {/* Sistem Pembayaran */}
             <div className="flex items-start gap-4">
               <div className="w-10 h-10 rounded-xl bg-surface-dark border border-surface-border text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
@@ -238,7 +328,7 @@ export default function Pricing() {
                   Sistem Pembayaran
                 </h4>
                 <p className="text-xs text-brand-200/90 leading-relaxed">
-                  DP 50% di awal pengerjaan, pelunasan 50% setelah website selesai dan siap online.
+                  DP 50% di awal pengerjaan, pelunasan 50% setelah website selesai dan siap online (untuk paket kelola medsos bulanan dibayar di awal periode).
                 </p>
               </div>
             </div>
@@ -253,7 +343,7 @@ export default function Pricing() {
                   Bahan dari Klien
                 </h4>
                 <p className="text-xs text-brand-200/90 leading-relaxed">
-                  Cukup siapkan logo, profil singkat usaha, dan foto produk/kegiatan (teks bisa kami bantu rapikan).
+                  Cukup siapkan logo, profil singkat usaha, dan foto/video mentah produk atau kegiatan (teks dan desain akan kami rapikan).
                 </p>
               </div>
             </div>
@@ -263,7 +353,7 @@ export default function Pricing() {
           {/* Bar Unduh Dokumen Katalog PDF */}
           <div className="mt-6 pt-5 border-t border-surface-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <p className="text-xs text-brand-200/90">
-              Butuh dokumen penawaran resmi untuk dibagikan ke rekan bisnis atau diskusi tim internal?
+              Butuh dokumen penawaran resmi lengkap untuk dibagikan ke rekan bisnis atau diskusi tim internal?
             </p>
             <a
               href={PRICELIST_PDF_PATH}

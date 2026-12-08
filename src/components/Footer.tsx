@@ -141,6 +141,11 @@ export default function Footer() {
                 </a>
               </li>
               <li>
+                <a href="#paket-harga" className="text-slate-400 hover:text-white transition-colors">
+                  Paket Harga
+                </a>
+              </li>
+              <li>
                 <a href="#alur-kerja" className="text-slate-400 hover:text-white transition-colors">
                   Alur Kerja Proyek
                 </a>

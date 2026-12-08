@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { SERVICES } from '@/data/site-content';
-import { getServiceWhatsAppUrl } from '@/constants/contact';
+import { getWhatsAppUrl } from '@/constants/contact';
 import { Globe, Cpu, Wrench, CheckCircle2, ArrowRight } from 'lucide-react';
 
 const ICON_MAP = {
@@ -86,7 +86,7 @@ export default function Services() {
                 {/* Service Card CTA */}
                 <div className="mt-8 pt-5 border-t border-surface-border">
                   <a
-                    href={getServiceWhatsAppUrl(service.title)}
+                    href={getWhatsAppUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={`flex items-center justify-center gap-2 w-full py-3 px-4 rounded-lg text-sm font-semibold transition-all duration-150 ${
