@@ -9,6 +9,7 @@ import {
   FolderCheck,
   FileDown,
   Loader2,
+  Clock,
 } from 'lucide-react';
 
 const PRICELIST_PDF_PATH = '/dokumen/Daftar-Harga-Taktis-Digital.pdf';
@@ -22,6 +23,7 @@ interface PricingCard {
   subtitle: string;
   price: string;
   priceNote?: string;
+  estimatedTime: string;
   features: string[];
   ctaLabel: string;
   waLink: string;
@@ -33,6 +35,7 @@ const WEBSITE_PRICING_PLANS: PricingCard[] = [
     name: 'Paket Starter — Landing Page',
     subtitle: 'Cocok untuk UMKM, promosi produk, atau profil usaha baru.',
     price: 'Mulai Rp750.000',
+    estimatedTime: '3–5 Hari Kerja',
     features: [
       '1 Halaman website lengkap & rapi di layar HP maupun laptop',
       'Gratis domain (.my.id / .com) & server aktif 1 tahun',
@@ -51,6 +54,7 @@ const WEBSITE_PRICING_PLANS: PricingCard[] = [
     popular: true,
     subtitle: 'Cocok untuk perusahaan, instansi, klinik, atau jasa profesional.',
     price: 'Mulai Rp2.000.000',
+    estimatedTime: '7–14 Hari Kerja',
     features: [
       'Hingga 6 halaman (Beranda, Tentang, Layanan, Galeri/Portofolio, Kontak)',
       'Gratis domain (.com / .id) & sertifikat keamanan SSL (HTTPS)',
@@ -67,6 +71,7 @@ const WEBSITE_PRICING_PLANS: PricingCard[] = [
     name: 'Paket Custom — Web App & Project IT',
     subtitle: 'Cocok untuk sistem operasional bisnis (Kasir, Inventaris, Keuangan, Booking).',
     price: 'Mulai Rp5.000.000',
+    estimatedTime: '3–6 Minggu (Sesuai Fitur)',
     features: [
       'Fitur & alur kerja dirancang khusus sesuai kebutuhan bisnis',
       'Sistem login bertingkat (Owner, Admin, Staf)',
@@ -85,6 +90,7 @@ const MEDSOS_BUNDLING_PLANS: PricingCard[] = [
     name: 'Kelola Medsos Saja',
     subtitle: 'Cocok untuk bisnis yang ingin tampilan Instagram/TikTok rapi dan aktif tanpa ribet.',
     price: 'Rp500.000 / bulan',
+    estimatedTime: '2–3 Hari Kerja (Rutin 30 Hari)',
     features: [
       '8–10 konten Feed per bulan (Instagram / TikTok)',
       'Desain grafis rapi selaras identitas brand',
@@ -104,6 +110,7 @@ const MEDSOS_BUNDLING_PLANS: PricingCard[] = [
     subtitle: 'Cocok untuk UMKM atau usaha baru yang ingin website sekaligus medsos langsung aktif.',
     price: 'Mulai Rp1.100.000',
     priceNote: '(Sudah termasuk kelola medsos bulan ke-1, lanjut Rp500rb/bln)',
+    estimatedTime: '3–5 Hari Kerja + Medsos 30 Hari',
     features: [
       '1 Halaman Website Landing Page responsif',
       'Gratis domain (.my.id) & server aktif 1 tahun',
@@ -121,6 +128,7 @@ const MEDSOS_BUNDLING_PLANS: PricingCard[] = [
     subtitle: 'Cocok untuk perusahaan, klinik, atau instansi yang ingin terima beres digital.',
     price: 'Mulai Rp2.300.000',
     priceNote: '(Sudah termasuk kelola medsos bulan ke-1, lanjut Rp600rb/bln)',
+    estimatedTime: '7–14 Hari Kerja + Medsos 30 Hari',
     features: [
       'Website Company Profile lengkap (4–6 halaman)',
       'Gratis domain (.com) & keamanan SSL 1 tahun',
@@ -175,6 +183,12 @@ function PricingCardsGrid({ plans }: { plans: PricingCard[] }) {
                   {plan.priceNote}
                 </span>
               )}
+              <div className="mt-3 pt-2.5 border-t border-surface-border flex items-center gap-2 text-xs">
+                <Clock className="w-3.5 h-3.5 text-brand-300 shrink-0" />
+                <span className="text-slate-300 leading-snug">
+                  Estimasi: <strong className="text-white font-semibold">{plan.estimatedTime}</strong>
+                </span>
+              </div>
             </div>
 
             {/* Features List */}
