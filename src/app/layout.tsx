@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Plus_Jakarta_Sans, Inter } from 'next/font/google';
 import './globals.css';
 import { CONTACT_INFO } from '@/constants/contact';
+import PageLoader from '@/components/PageLoader';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -75,6 +76,7 @@ export default function RootLayout({
   return (
     <html lang="id" className={`${plusJakartaSans.variable} ${inter.variable}`}>
       <body className="min-h-screen flex flex-col bg-surface-bg text-slate-100 antialiased selection:bg-brand-500 selection:text-white">
+        <PageLoader />
         {children}
       </body>
     </html>
