@@ -19,14 +19,14 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://taktisdigital.com'),
+  metadataBase: new URL('https://www.taktisdigital.my.id'),
   title: 'Taktis Digital',
   description:
     'Layanan pembuatan website company profile modern, custom web application, dan solusi project IT berstandar industri dengan kecepatan tinggi, clean code, dan garansi pemeliharaan.',
   icons: {
-    icon: '/images/logo-taktis.jpeg',
-    shortcut: '/images/logo-taktis.jpeg',
-    apple: '/images/logo-taktis.jpeg',
+    icon: '/img/logo-taktis/logo-taktis.png',
+    shortcut: '/img/logo-taktis/logo-taktis.png',
+    apple: '/img/logo-taktis/logo-taktis.png',
   },
   keywords: [
     'Taktis Digital',
@@ -42,14 +42,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'id_ID',
-    url: 'https://taktisdigital.com',
+    url: 'https://www.taktisdigital.my.id',
     siteName: CONTACT_INFO.brandName,
     title: 'Taktis Digital',
     description:
       'Solusi pembuatan website company profile dan sistem web kustom berkecepatan tinggi dengan Next.js, clean code, dan orientasi konversi bisnis.',
     images: [
       {
-        url: '/images/logo-taktis.jpeg',
+        url: '/img/logo-taktis/logo-taktis.png',
         width: 800,
         height: 600,
         alt: 'Taktis Digital Logo',
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Taktis Digital',
     description: 'Solusi pembuatan website company profile dan custom web app berstandar industri.',
-    images: ['/images/logo-taktis.jpeg'],
+    images: ['/img/logo-taktis/logo-taktis.png'],
   },
   robots: {
     index: true,

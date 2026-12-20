@@ -72,7 +72,7 @@ export default function PageLoader() {
           {/* Brand Logo */}
           <div className="relative w-[72px] h-[72px] rounded-2xl overflow-hidden bg-white border border-brand-300/40 shadow-elevated">
             <Image
-              src="/images/logo-taktis.jpeg"
+              src="/img/logo-taktis/logo-taktis.png"
               alt={`Logo ${CONTACT_INFO.brandName}`}
               fill
               sizes="72px"

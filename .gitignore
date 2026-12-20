@@ -78,3 +78,9 @@ $RECYCLE.BIN/
 # Deployment Platform (Vercel)
 # ========================================================
 .vercel
+
+# ========================================================
+# Remotion Video Ads Subproject (Heavy deps & rendered MP4)
+# ========================================================
+/video-ads/node_modules/
+/video-ads/out/

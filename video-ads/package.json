@@ -1,0 +1,24 @@
+{
+  "name": "taktis-digital-video-ads",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Proyek Remotion untuk video iklan promosi Taktis Digital (Reels, TikTok, Shorts)",
+  "scripts": {
+    "studio": "remotion studio",
+    "render:reels": "remotion render TaktisDigitalReels out/iklan-taktis-digital-reels.mp4",
+    "render:square": "remotion render TaktisDigitalSquare out/iklan-taktis-digital-feed.mp4",
+    "render:all": "npm run render:reels && npm run render:square"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.290",
+    "@remotion/google-fonts": "^4.0.290",
+    "@remotion/transitions": "^4.0.290",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.290"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.1",
+    "typescript": "^5.7.2"
+  }
+}

@@ -172,7 +172,7 @@ export const FOUNDERS: FounderItem[] = [
   {
     name: 'Alif Fajdhan Yudhistiro',
     role: 'Lead Developer & Co-Founder',
-    image: '/images/profile-alif.jpeg',
+    image: '/img/foto-profil-owner/profile-alif.jpeg',
     bio: 'Memimpin rekayasa teknis perangkat lunak, perancangan arsitektur sistem Next.js yang skalabel, penulisan kode bersih (clean code), dan optimasi performa berkecepatan tinggi.',
     focus: ['Full-Stack Engineering', 'System Architecture', 'High Performance & Security'],
     phoneDisplay: '+62 878-0405-4071',
@@ -183,7 +183,7 @@ export const FOUNDERS: FounderItem[] = [
   {
     name: 'Yusup Kurniawan',
     role: 'Project Manager & Co-Founder',
-    image: '/images/profile-yusup.jpeg',
+    image: '/img/foto-profil-owner/profile-yusup.jpeg',
     bio: 'Mengelola manajemen siklus proyek IT, memastikan alur kerja tepat waktu, transparansi komunikasi dengan klien, dan keselarasan teknologi dengan strategi pertumbuhan bisnis.',
     focus: ['Project Management', 'Client Strategy', 'Agile Delivery & Quality Assurance'],
     phoneDisplay: '+62 896-2989-2369',

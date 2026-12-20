@@ -91,7 +91,7 @@ export default function Footer() {
             <Link href="/" className="flex items-center gap-3 mb-5 group">
               <div className="relative w-10 h-10 rounded-xl overflow-hidden border border-brand-400/30 bg-white shrink-0">
                 <Image
-                  src="/images/logo-taktis.jpeg"
+                  src="/img/logo-taktis/logo-taktis.png"
                   alt="Logo Taktis Digital"
                   fill
                   sizes="40px"
