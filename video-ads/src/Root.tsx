@@ -4,6 +4,8 @@ import { TaktisDigitalAd } from './TaktisDigitalAd';
 import { TaktisReelsBeforeAfter } from './reels02/TaktisReelsBeforeAfter';
 import { TaktisReelsEdukasi } from './reels03/TaktisReelsEdukasi';
 import { TaktisReelsWebApp } from './reels04/TaktisReelsWebApp';
+import { TaktisReelsAlurKerja } from './reels05/TaktisReelsAlurKerja';
+import { TaktisReelsCompro } from './reels06/TaktisReelsCompro';
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -42,6 +44,26 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="TaktisReelsWebApp"
         component={TaktisReelsWebApp}
+        durationInFrames={960}
+        fps={60}
+        width={1080}
+        height={1920}
+      />
+
+      {/* Reels #5: Alur Kerja Terima Beres & DP 50% Aman (9:16 @ 60fps, 16.0s) */}
+      <Composition
+        id="TaktisReelsAlurKerja"
+        component={TaktisReelsAlurKerja}
+        durationInFrames={960}
+        fps={60}
+        width={1080}
+        height={1920}
+      />
+
+      {/* Reels #6: Spotlight Paket Business — Company Profile (9:16 @ 60fps, 16.0s) */}
+      <Composition
+        id="TaktisReelsCompro"
+        component={TaktisReelsCompro}
         durationInFrames={960}
         fps={60}
         width={1080}
