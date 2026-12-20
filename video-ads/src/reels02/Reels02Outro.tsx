@@ -77,7 +77,7 @@ export const Reels02Outro: React.FC = () => {
           }}
         >
           <Img
-            src={staticFile('logo-taktis.jpeg')}
+            src={staticFile('logo-taktis.png')}
             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
           />
         </div>
