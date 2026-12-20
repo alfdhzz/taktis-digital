@@ -52,7 +52,7 @@ export default function Navbar() {
                 priority
               />
             </div>
-            <span className="font-heading font-extrabold text-xl tracking-tight text-white group-hover:text-brand-300 transition-colors">
+            <span className="font-heading font-bold text-lg sm:text-xl tracking-normal text-white group-hover:text-brand-300 transition-colors">
               {CONTACT_INFO.brandName}
             </span>
           </Link>

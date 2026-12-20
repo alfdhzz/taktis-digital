@@ -4,7 +4,6 @@ import React, { useState } from 'react';
 import {
   CheckCircle2,
   ArrowRight,
-  Sparkles,
   CreditCard,
   FolderCheck,
   FileDown,
@@ -127,20 +126,20 @@ export default function Pricing() {
   };
 
   return (
-    <section id="paket-harga" className="py-20 md:py-28 bg-surface-bg border-b border-surface-border scroll-mt-20">
+    <section id="paket-harga" className="py-24 md:py-32 bg-surface-bg border-b border-surface-border scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-6">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-surface-card border border-surface-border text-brand-300 text-xs font-semibold uppercase tracking-wider mb-3">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-16 md:mb-20 gap-8">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-300 mb-3.5">
               Pilihan Investasi
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4 font-heading">
+            </p>
+            <h2 className="text-2xl/[1.32] sm:text-3xl/[1.3] lg:text-[36px]/[1.28] font-bold text-white mb-5 font-heading">
               Paket Harga Transparan Sesuai Kebutuhan Bisnis Anda.
             </h2>
-            <p className="text-base sm:text-lg text-brand-200/90 leading-relaxed">
-              Investasi pasti tanpa biaya tersembunyi. Dapatkan website berkecepatan tinggi, tampilan human-crafted berstandar profesional, dan dukungan teknis terpercaya.
+            <p className="text-base text-brand-200/80 leading-[1.75]">
+              Investasi pasti tanpa biaya tersembunyi. Dapatkan website berkecepatan tinggi, tampilan rapi di semua perangkat, dan dukungan teknis terpercaya.
             </p>
           </div>
 
@@ -150,7 +149,7 @@ export default function Pricing() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={handleDownloadPdf}
-              className="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-5 py-3.5 rounded-xl bg-surface-card hover:bg-surface-cardHover text-white border border-brand-400/40 hover:border-brand-300 text-sm font-bold shadow-subtle transition-all duration-150 hover:-translate-y-0.5 active:translate-y-0 group"
+              className="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-6 py-3.5 rounded-xl bg-surface-card hover:bg-surface-cardHover text-white border border-brand-400/40 hover:border-brand-300 text-sm font-semibold shadow-subtle transition-all duration-150 hover:-translate-y-0.5 active:translate-y-0 group"
             >
               {isDownloading ? (
                 <Loader2 className="w-4 h-4 text-brand-300 animate-spin shrink-0" />
@@ -163,58 +162,57 @@ export default function Pricing() {
         </div>
 
         {/* Pricing Cards Grid (3 Columns on Desktop, 1 Column on Mobile) */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-9 items-stretch">
           {WEBSITE_PRICING_PLANS.map((plan) => (
             <div
               key={plan.id}
-              className={`flex flex-col justify-between rounded-2xl p-7 transition-all duration-200 ${
+              className={`flex flex-col justify-between rounded-2xl p-8 transition-all duration-200 ${
                 plan.popular
-                  ? 'relative bg-gradient-to-b from-surface-card to-surface-dark border-2 border-brand-400 shadow-elevated md:-translate-y-2'
+                  ? 'relative bg-gradient-to-b from-surface-card to-surface-dark border border-brand-400/80 shadow-elevated md:-translate-y-1.5'
                   : 'bg-surface-card border border-surface-border shadow-subtle hover:border-brand-400/50 hover:bg-surface-cardHover hover:-translate-y-1'
               }`}
             >
               {plan.popular && plan.badge && (
-                <div className="absolute -top-3.5 right-6 bg-brand-400 text-brand-950 text-xs font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider shadow-sm flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>{plan.badge}</span>
+                <div className="absolute -top-3 right-7 bg-brand-400 text-brand-950 text-[11px] font-semibold px-3 py-0.5 rounded-full tracking-wide shadow-sm">
+                  {plan.badge}
                 </div>
               )}
 
               <div>
                 {/* Plan Title & Subtitle */}
-                <h3 className="text-xl font-bold text-white mb-2 font-heading leading-snug">
+                <h3 className="text-xl font-bold text-white mb-2.5 font-heading leading-snug">
                   {plan.name}
                 </h3>
-                <p className="text-xs text-brand-200/80 leading-relaxed mb-6 min-h-[36px]">
+                <p className="text-sm text-brand-200/80 leading-relaxed mb-7 min-h-[44px]">
                   {plan.subtitle}
                 </p>
 
                 {/* Price & Turnaround Display */}
-                <div className="p-4 rounded-xl bg-surface-dark border border-surface-border mb-6">
-                  <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">
+                <div className="pb-6 mb-7 border-b border-surface-border">
+                  <span className="block text-xs font-medium text-slate-400 mb-1.5">
                     Estimasi Investasi
                   </span>
-                  <span className="block text-2xl sm:text-3xl font-extrabold text-white font-heading tracking-tight">
+                  <span className="block text-2xl sm:text-[28px] font-bold text-white font-heading">
                     {plan.price}
                   </span>
-                  <div className="mt-3 pt-2.5 border-t border-surface-border flex items-center gap-2 text-xs">
+                  <div className="mt-3 flex items-center gap-2 text-xs">
                     <Clock className="w-3.5 h-3.5 text-brand-300 shrink-0" />
-                    <span className="text-slate-300 leading-snug">
-                      Estimasi: <strong className="text-white font-semibold">{plan.estimatedTime}</strong>
+                    <span className="text-slate-300">
+                      Estimasi: <strong className="text-white font-medium">{plan.estimatedTime}</strong>
                     </span>
                   </div>
                 </div>
 
                 {/* Features List */}
-                <div className="pt-2 mb-8">
-                  <h4 className="text-[11px] font-semibold uppercase tracking-wider text-brand-300 mb-3.5">
-                    Fasilitas & Fitur:
+                <div className="mb-9">
+                  <h4 className="text-xs font-semibold uppercase tracking-[0.1em] text-brand-300 mb-4">
+                    Fasilitas &amp; Fitur
                   </h4>
-                  <ul className="space-y-3">
+                  <ul className="space-y-3.5">
                     {plan.features.map((feature, idx) => (
-                      <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                        <span className="leading-snug">{feature}</span>
+                      <li key={idx} className="flex items-start gap-3 text-sm text-slate-200">
+                        <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-1" />
+                        <span className="leading-relaxed">{feature}</span>
                       </li>
                     ))}
                   </ul>
@@ -222,12 +220,12 @@ export default function Pricing() {
               </div>
 
               {/* CTA Button */}
-              <div className="pt-4 border-t border-surface-border">
+              <div className="pt-5 border-t border-surface-border">
                 <a
                   href={plan.waLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`flex items-center justify-center gap-2 w-full py-3.5 px-4 rounded-xl text-sm font-bold transition-all duration-150 ${
+                  className={`flex items-center justify-center gap-2 w-full py-3.5 px-4 rounded-xl text-sm font-semibold transition-all duration-150 ${
                     plan.popular
                       ? 'bg-white hover:bg-brand-50 text-brand-950 shadow-subtle hover:-translate-y-0.5 active:translate-y-0'
                       : 'bg-surface-dark hover:bg-white hover:text-brand-950 text-white border border-surface-border'

@@ -33,16 +33,16 @@ export default function Footer() {
             />
 
             <div className="relative z-10">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-dark border border-surface-border text-brand-300 text-xs font-semibold uppercase tracking-wider mb-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-300 mb-4">
                 Konsultasi Bebas Biaya
-              </div>
+              </p>
               
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tightest mb-5 font-heading">
-                Siap Mewujudkan Website & Solusi IT Terbaik untuk Bisnis Anda?
+              <h2 className="text-2xl/[1.32] sm:text-3xl/[1.3] lg:text-4xl/[1.28] font-bold text-white mb-5 font-heading">
+                Siap Mewujudkan Website &amp; Solusi IT Terbaik untuk Bisnis Anda?
               </h2>
 
-              <p className="text-base sm:text-lg text-brand-100 max-w-2xl mx-auto mb-9 leading-relaxed">
-                Mulai diskusikan rencana pembuatan website company profile atau custom web application Anda bersama tim rekayasa Taktis Digital hari ini.
+              <p className="text-base text-brand-100/85 max-w-xl mx-auto mb-10 leading-[1.75]">
+                Mulai diskusikan rencana pembuatan website company profile atau custom web application Anda bersama tim Taktis Digital hari ini.
               </p>
 
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

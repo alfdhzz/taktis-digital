@@ -6,51 +6,51 @@ import { CONTACT_INFO, getWhatsAppUrl } from '@/constants/contact';
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden pt-12 pb-20 md:pt-16 md:pb-28 isolate">
+    <section className="relative overflow-hidden pt-16 pb-24 md:pt-24 md:pb-32 isolate">
       {/* Ambient background glow murni CSS radial-gradient (100% aman di iOS Safari, bebas glitch black-box) */}
       <div
         className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] pointer-events-none -z-10"
         style={{
-          background: 'radial-gradient(circle, rgba(44, 92, 147, 0.22) 0%, rgba(11, 34, 73, 0) 70%)',
+          background: 'radial-gradient(circle, rgba(44, 92, 147, 0.20) 0%, rgba(11, 34, 73, 0) 70%)',
         }}
       />
       <div
         className="absolute top-0 right-0 w-[350px] h-[350px] pointer-events-none -z-10"
         style={{
-          background: 'radial-gradient(circle at top right, rgba(89, 133, 189, 0.16) 0%, rgba(11, 34, 73, 0) 70%)',
+          background: 'radial-gradient(circle at top right, rgba(89, 133, 189, 0.14) 0%, rgba(11, 34, 73, 0) 70%)',
         }}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center">
           
           {/* Left Column: Value Proposition & CTAs */}
           <div className="lg:col-span-7 flex flex-col items-start text-left">
             
             {/* Eyebrow Label */}
-            <div className="inline-flex items-center px-3.5 py-1.5 rounded-md bg-surface-card border border-surface-border mb-6">
-              <span className="text-xs font-semibold text-brand-200 tracking-wide uppercase">
-                Menerima Proyek Baru — Konsultasi Dibuka
-              </span>
-            </div>
+            <p className="text-xs font-semibold text-brand-300 tracking-[0.14em] uppercase mb-5">
+              Menerima Proyek Baru &mdash; Konsultasi Dibuka
+            </p>
 
             {/* Main Editorial Headline */}
-            <h1 className="text-3xl sm:text-5xl lg:text-[56px] font-extrabold text-white tracking-tightest leading-[1.15] sm:leading-[1.12] mb-6 font-heading">
-              Solusi Pembuatan <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-200 via-brand-300 to-white underline decoration-brand-400 decoration-4 underline-offset-4">Website & Project IT</span> yang Presisi & Skalabel.
+            <h1 className="text-3xl/[1.3] sm:text-4xl/[1.28] lg:text-[44px]/[1.28] font-bold text-white mb-7 font-heading">
+              Solusi Pembuatan{' '}
+              <span className="text-brand-300">Website &amp; Project IT</span>{' '}
+              yang Presisi &amp; Skalabel.
             </h1>
 
             {/* Sub-headline */}
-            <p className="text-lg sm:text-xl text-brand-200/90 font-normal leading-relaxed mb-8 max-w-2xl">
-              Tingkatkan kredibilitas bisnis Anda dengan website <em>company profile</em> instan dan <em>custom web application</em> modern berbasis Next.js. Dibangun dengan kode bersih, keamanan teruji, dan orientasi konversi nyata.
+            <p className="text-base sm:text-[17px] text-brand-200/85 font-normal leading-[1.8] mb-10 max-w-xl">
+              Tingkatkan kredibilitas bisnis Anda dengan website company profile modern dan custom web application berbasis Next.js. Dibangun rapi, aman, dan fokus pada hasil nyata.
             </p>
 
             {/* Dual CTA Actions */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 w-full sm:w-auto mb-10">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto mb-12">
               <a
                 href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg text-base font-bold text-brand-950 bg-white hover:bg-brand-50 transition-all duration-200 shadow-elevated hover:-translate-y-0.5 active:translate-y-0 text-center"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl text-sm sm:text-base font-semibold text-brand-950 bg-white hover:bg-brand-50 transition-all duration-200 shadow-elevated hover:-translate-y-0.5 active:translate-y-0 text-center"
               >
                 <MessageCircle className="w-5 h-5 text-emerald-600" />
                 <span>Mulai Proyek via WhatsApp</span>
@@ -59,112 +59,111 @@ export default function Hero() {
 
               <a
                 href="#portofolio"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg text-base font-semibold text-brand-100 bg-surface-card hover:bg-surface-cardHover border border-surface-border transition-all duration-150 shadow-subtle hover:-translate-y-0.5 active:translate-y-0 text-center"
+                className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl text-sm sm:text-base font-medium text-brand-100 bg-surface-card hover:bg-surface-cardHover border border-surface-border transition-all duration-150 hover:-translate-y-0.5 active:translate-y-0 text-center"
               >
                 <span>Lihat Portofolio</span>
               </a>
             </div>
 
             {/* Trust Highlights Checklist */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 w-full pt-6 border-t border-surface-border">
-              <div className="flex items-center gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-4 gap-x-6 w-full pt-8 border-t border-surface-border/80">
+              <div className="flex items-center gap-2.5">
                 <Zap className="w-4 h-4 text-brand-300 shrink-0" />
-                <span className="text-xs font-semibold text-brand-100">Sub-second Speed</span>
+                <span className="text-xs font-medium text-brand-100/90">Akses Cepat</span>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2.5">
                 <Code2 className="w-4 h-4 text-brand-300 shrink-0" />
-                <span className="text-xs font-semibold text-brand-100">Clean Architecture</span>
+                <span className="text-xs font-medium text-brand-100/90">Kode Bersih</span>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2.5">
                 <ShieldCheck className="w-4 h-4 text-brand-300 shrink-0" />
-                <span className="text-xs font-semibold text-brand-100">Garansi 30 Hari</span>
+                <span className="text-xs font-medium text-brand-100/90">Garansi 30 Hari</span>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2.5">
                 <CheckCircle2 className="w-4 h-4 text-brand-300 shrink-0" />
-                <span className="text-xs font-semibold text-brand-100">100% Hak Milik</span>
+                <span className="text-xs font-medium text-brand-100/90">100% Hak Milik</span>
               </div>
             </div>
 
           </div>
 
-          {/* Right Column: Bento Feature Card Preview */}
+          {/* Right Column: Clean Architectural Summary Card */}
           <div className="lg:col-span-5 w-full">
-            <div className="relative mx-auto w-full max-w-md lg:max-w-none rounded-2xl bg-surface-card border border-surface-border p-6 shadow-elevated">
+            <div className="relative mx-auto w-full max-w-md lg:max-w-none rounded-2xl bg-surface-card/90 border border-surface-border p-7 sm:p-8 shadow-elevated">
               
               {/* Card Header */}
-              <div className="flex items-center justify-between pb-4 border-b border-surface-border mb-5">
-                <div className="flex items-center gap-2">
+              <div className="flex items-center justify-between pb-5 border-b border-surface-border mb-7">
+                <div className="flex items-center gap-2.5">
                   <Code2 className="w-4 h-4 text-brand-300 shrink-0" />
-                  <span className="text-xs font-semibold text-brand-100">Standar Kualitas &amp; Arsitektur</span>
+                  <span className="text-xs font-semibold text-brand-100 tracking-wide">
+                    Standar Kualitas
+                  </span>
                 </div>
-                <span className="text-xs font-semibold px-2.5 py-0.5 rounded bg-emerald-950/60 text-emerald-300 border border-emerald-500/30">
+                <span className="text-[11px] font-medium px-2.5 py-1 rounded-md bg-emerald-950/50 text-emerald-300 border border-emerald-500/25">
                   Siap Produksi
                 </span>
               </div>
 
-              {/* Bento Inner Stats Grid */}
-              <div className="grid grid-cols-2 gap-3.5 mb-5">
-                
-                <div className="p-4 rounded-xl bg-surface-dark border border-surface-border">
-                  <p className="text-xs font-medium text-brand-300 mb-1">Google Lighthouse</p>
-                  <div className="flex items-baseline gap-1.5">
-                    <span className="text-2xl font-extrabold text-white font-heading">98+</span>
-                    <span className="text-xs font-semibold text-emerald-400">Optimal</span>
+              {/* Clean Metric Pair (tanpa nested card border berlebihan) */}
+              <div className="grid grid-cols-2 gap-6 pb-7 border-b border-surface-border mb-7">
+                <div>
+                  <p className="text-xs font-medium text-brand-300 mb-2">Skor Performa</p>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-3xl font-bold text-white font-heading">98+</span>
+                    <span className="text-xs font-medium text-emerald-400">Optimal</span>
                   </div>
-                  <p className="text-[11px] text-slate-400 mt-1">SEO, Perf & Best Practice</p>
+                  <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">Google Lighthouse</p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-surface-dark border border-surface-border">
-                  <p className="text-xs font-medium text-brand-300 mb-1">Stack Teknologi</p>
-                  <div className="flex items-baseline gap-1.5">
-                    <span className="text-2xl font-extrabold text-white font-heading">SSG</span>
-                    <span className="text-xs font-semibold text-brand-300">Static Export</span>
+                <div>
+                  <p className="text-xs font-medium text-brand-300 mb-2">Teknologi</p>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-3xl font-bold text-white font-heading">Next.js</span>
                   </div>
-                  <p className="text-[11px] text-slate-400 mt-1">Next.js 16+ & TypeScript</p>
+                  <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">TypeScript &amp; Modern Web</p>
                 </div>
-
               </div>
 
-              {/* Engineering Highlights List */}
-              <div className="space-y-3 mb-5">
-                <div className="flex items-center justify-between p-3 rounded-lg border border-surface-border bg-surface-dark/70">
-                  <div className="flex items-center gap-2.5">
+              {/* Clean Airy Highlights List */}
+              <div className="space-y-4 mb-7">
+                <div className="flex items-center justify-between gap-3 py-1">
+                  <div className="flex items-center gap-3">
                     <ShieldCheck className="w-4 h-4 text-brand-300 shrink-0" />
-                    <span className="text-xs font-medium text-slate-200">Proteksi Keamanan &amp; HTTPS (SSL)</span>
+                    <span className="text-sm text-slate-200">Proteksi Keamanan &amp; HTTPS (SSL)</span>
                   </div>
-                  <span className="text-[11px] text-emerald-400 font-semibold">Aktif</span>
+                  <span className="text-xs text-emerald-400 font-medium shrink-0">Aktif</span>
                 </div>
 
-                <div className="flex items-center justify-between p-3 rounded-lg border border-surface-border bg-surface-dark/70">
-                  <div className="flex items-center gap-2.5">
+                <div className="flex items-center justify-between gap-3 py-1">
+                  <div className="flex items-center gap-3">
                     <MessageCircle className="w-4 h-4 text-brand-300 shrink-0" />
-                    <span className="text-xs font-medium text-slate-200">Integrasi Langsung ke WhatsApp</span>
+                    <span className="text-sm text-slate-200">Integrasi Langsung ke WhatsApp</span>
                   </div>
-                  <span className="text-[11px] text-emerald-400 font-semibold">Terhubung</span>
+                  <span className="text-xs text-emerald-400 font-medium shrink-0">Terhubung</span>
                 </div>
 
-                <div className="flex items-center justify-between p-3 rounded-lg border border-surface-border bg-surface-dark/70">
-                  <div className="flex items-center gap-2.5">
+                <div className="flex items-center justify-between gap-3 py-1">
+                  <div className="flex items-center gap-3">
                     <Zap className="w-4 h-4 text-brand-300 shrink-0" />
-                    <span className="text-xs font-medium text-slate-200">Performa Ringan &amp; Akses Cepat</span>
+                    <span className="text-sm text-slate-200">Performa Ringan &amp; Akses Cepat</span>
                   </div>
-                  <span className="text-[11px] text-emerald-400 font-semibold">Optimal</span>
+                  <span className="text-xs text-emerald-400 font-medium shrink-0">Optimal</span>
                 </div>
               </div>
 
               {/* Direct Quick Contact Footer */}
-              <div className="pt-4 border-t border-surface-border flex items-center justify-between text-xs">
-                <div className="flex flex-col">
-                  <span className="text-slate-400">Direct Contact</span>
-                  <span className="font-semibold text-white">{CONTACT_INFO.email}</span>
+              <div className="pt-5 border-t border-surface-border flex items-center justify-between gap-4 text-xs">
+                <div className="flex flex-col gap-0.5">
+                  <span className="text-slate-400">Kontak Resmi</span>
+                  <span className="font-medium text-white">{CONTACT_INFO.email}</span>
                 </div>
                 <a
                   href={getWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-semibold text-brand-300 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1 font-semibold text-brand-300 hover:text-white transition-colors shrink-0"
                 >
-                  Hubungi Sekarang &rarr;
+                  Hubungi Kami &rarr;
                 </a>
               </div>
 

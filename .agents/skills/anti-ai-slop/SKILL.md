@@ -19,13 +19,14 @@ Use this skill to keep every visual output—web UI, print PDFs, social media gr
    - Never place tiny decorative colored circles (`w-2 h-2 rounded-full`) as bullet substitutes before text rows or footer labels; use clean typography spacing or crisp semantic icons (e.g., Lucide icons) only when they genuinely help scanning.
    - Never put fake macOS three-dot window buttons (`○ ○ ○`) or pseudo-terminal filenames (`app-engine.v1`) on cards that are not actual code editors or terminals.
 
-3. **AI Typography & Micro-Label Clichés**
+3. **AI Typography, Crushed Headings & Micro-Label Clichés**
    - Do not combine `Instrument Serif Italic` with `IBM Plex Mono` and `01 / ALL-CAPS TRACKED` micro-eyebrows to fake an "editorial" look.
-   - Use a cohesive, readable sans-serif family (`Plus Jakarta Sans` for headings, `Inter` for body) with clear size/weight hierarchy and natural casing.
+   - Avoid heavy, tightly crushed headlines (`font-extrabold` + `-0.03em` negative tracking + `leading-[1.1]` + thick 4px underlines across wrapped lines). Prefer calm `font-bold` (700), comfortable tracking (`-0.01em`), airy line-height (`1.24–1.3`), and generous `1.7–1.8` body line-height.
+   - Avoid putting boxed borders around every section eyebrow label; use clean minimal uppercase eyebrow text with whitespace above the heading.
 
-4. **Over-Styled Badges, Neon Glows & Card Soup**
-   - Avoid neon purple/cyan gradients, rainbow gradient headlines, heavy glow shadows, and oversized dark pill badges (`PALING DIMINATI` / `MOST POPULAR`) floating aggressively over pricing tables or PDF rows.
-   - Avoid nesting bordered cards inside bordered cards inside bordered cards. Prefer clean whitespace, subtle 1px hairline dividers, and consistent grid alignment.
+4. **Over-Styled Badges, Sparkle Icons & Nested Card Soup**
+   - Avoid neon purple/cyan gradients, rainbow gradient headlines, `Sparkles` icon clichés on badges, heavy glow shadows, and oversized dark pill badges (`PALING DIMINATI` / `MOST POPULAR`) floating aggressively over tables or PDF rows.
+   - Never stack bordered boxes inside bordered boxes inside bordered cards (e.g., 5–6 nested dark cards inside a hero feature box). Use generous padding (`p-7`/`p-8`), calm whitespace, and subtle 1px hairline dividers (`border-b`) instead.
 
 5. **Hollow AI Buzzwords & Generic Filler Copy**
    - Replace gimmicky engineering jargon (e.g., `Automated Direct WhatsApp Engine`, `Zero Server Overhead`, `taktis-engine.v1`) with plain, specific, trustworthy language that real clients immediately understand.

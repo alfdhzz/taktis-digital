@@ -9,19 +9,19 @@ import InstagramIcon from '@/components/icons/InstagramIcon';
 
 export default function Team() {
   return (
-    <section id="tim" className="py-20 md:py-28 bg-surface-bg border-b border-surface-border">
+    <section id="tim" className="py-24 md:py-32 bg-surface-bg border-b border-surface-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="max-w-3xl mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-surface-card border border-surface-border text-brand-300 text-xs font-semibold uppercase tracking-wider mb-3">
+        <div className="max-w-2xl mb-16 md:mb-20">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-300 mb-3.5">
             Di Balik Taktis Digital
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4 font-heading">
-            Komitmen Personal & Keahlian Teknikal Langsung dari Co-Founder.
+          </p>
+          <h2 className="text-2xl/[1.32] sm:text-3xl/[1.3] lg:text-[36px]/[1.28] font-bold text-white mb-5 font-heading">
+            Komitmen Personal &amp; Keahlian Langsung dari Co-Founder.
           </h2>
-          <p className="text-base sm:text-lg text-brand-200/90 leading-relaxed">
-            Kami bukan perantara atau agensi tanpa wajah. Setiap arsitektur sistem dan baris kode diawasi langsung oleh para pendiri yang memiliki dedikasi penuh terhadap kualitas rekayasa dan kepuasan klien.
+          <p className="text-base text-brand-200/80 leading-[1.75]">
+            Kami bukan perantara tanpa wajah. Setiap arsitektur sistem dan tampilan website dikerjakan langsung oleh para pendiri untuk menjaga kualitas dan ketepatan waktu.
           </p>
         </div>
 

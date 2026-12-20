@@ -38,8 +38,8 @@ const config: Config = {
         sans: ['var(--font-inter)', 'sans-serif'],
       },
       letterSpacing: {
-        tightest: '-0.03em',
-        tighter: '-0.02em',
+        tightest: '-0.015em',
+        tighter: '-0.01em',
       },
       boxShadow: {
         subtle: '0 2px 6px 0 rgba(8, 23, 48, 0.3)',

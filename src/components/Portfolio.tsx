@@ -15,20 +15,20 @@ export default function Portfolio() {
     : PORTFOLIO.filter((item) => item.category === activeCategory);
 
   return (
-    <section id="portofolio" className="py-20 md:py-28 bg-surface-dark/70 border-b border-surface-border">
+    <section id="portofolio" className="py-24 md:py-32 bg-surface-dark/70 border-b border-surface-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 md:mb-16 gap-8">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-surface-card border border-surface-border text-brand-300 text-xs font-semibold uppercase tracking-wider mb-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-300 mb-3.5">
               Portofolio Terpilih
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4 font-heading">
+            </p>
+            <h2 className="text-2xl/[1.32] sm:text-3xl/[1.3] lg:text-[36px]/[1.28] font-bold text-white mb-5 font-heading">
               Karya Rekayasa Nyata yang Menggerakkan Bisnis.
             </h2>
-            <p className="text-base text-brand-200/90 leading-relaxed">
-              Kumpulan studi kasus implementasi website korporat dan sistem aplikasi kustom yang terbukti menghasilkan performa tinggi, efisiensi operasional, dan konversi nyata.
+            <p className="text-base text-brand-200/80 leading-[1.75]">
+              Kumpulan studi kasus website perusahaan dan sistem aplikasi kustom yang dirancang untuk performa tinggi, efisiensi kerja, dan hasil bisnis yang nyata.
             </p>
           </div>
 
