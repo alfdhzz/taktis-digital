@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { WORKFLOW } from '@/data/site-content';
-import { CheckCircle2, ArrowRight } from 'lucide-react';
+import { CheckCircle2, ArrowRight, Clock } from 'lucide-react';
 import { getWhatsAppUrl } from '@/constants/contact';
 
 export default function Workflow() {
@@ -70,7 +70,7 @@ export default function Workflow() {
         {/* Workflow Bottom Trust Bar */}
         <div className="mt-12 p-6 rounded-2xl bg-surface-card border border-surface-border shadow-subtle flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
+            <Clock className="w-4 h-4 text-brand-300 shrink-0" />
             <span className="text-sm font-medium text-slate-200">
               Punya kebutuhan mendesak atau deadline proyek yang ketat?
             </span>

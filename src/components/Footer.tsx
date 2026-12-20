@@ -225,8 +225,8 @@ export default function Footer() {
           </p>
           <div className="flex items-center gap-6">
             <span className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 inline-block" />
-              Secure Static Infrastructure
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+              Infrastruktur Statis &amp; Aman
             </span>
             <span>Next.js 16+ & TypeScript</span>
           </div>

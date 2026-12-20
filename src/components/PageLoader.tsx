@@ -48,16 +48,7 @@ export default function PageLoader() {
         className="absolute w-[420px] h-[420px] rounded-full pointer-events-none -z-10"
         style={{
           background:
-            'radial-gradient(circle, rgba(89, 133, 189, 0.24) 0%, rgba(19, 60, 111, 0.10) 45%, rgba(8, 23, 48, 0) 72%)',
-        }}
-      />
-
-      {/* Subtle Dot Grid Pattern */}
-      <div
-        className="absolute inset-0 -z-10 opacity-[0.14] pointer-events-none"
-        style={{
-          backgroundImage: 'radial-gradient(#8EB5E0 1px, transparent 1px)',
-          backgroundSize: '28px 28px',
+            'radial-gradient(circle, rgba(89, 133, 189, 0.20) 0%, rgba(19, 60, 111, 0.08) 45%, rgba(8, 23, 48, 0) 72%)',
         }}
       />
 
