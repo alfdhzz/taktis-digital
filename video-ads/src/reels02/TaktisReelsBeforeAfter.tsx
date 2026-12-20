@@ -28,9 +28,9 @@ export const TaktisReelsBeforeAfter: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: COMMERCIAL_COLORS.navyDeep }}>
       <Audio
-        src={staticFile('audio/bgm-minimal.wav')}
+        src={staticFile('audio/bgm-studio-pulse.wav')}
         volume={(f) =>
-          interpolate(f, [0, 18, durationInFrames - 42, durationInFrames], [0, 0.44, 0.44, 0], {
+          interpolate(f, [0, 14, durationInFrames - 42, durationInFrames], [0, 0.5, 0.5, 0], {
             extrapolateLeft: 'clamp',
             extrapolateRight: 'clamp',
           })
