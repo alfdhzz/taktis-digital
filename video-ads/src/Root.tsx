@@ -10,6 +10,8 @@ import { TaktisReelsStarter } from './reels07/TaktisReelsStarter';
 import { TaktisReelsSEO } from './reels08/TaktisReelsSEO';
 import { TaktisReelsMitosFakta } from './reels09/TaktisReelsMitosFakta';
 import { TaktisReels2027 } from './reels10/TaktisReels2027';
+import { MonthlyReelTemplate } from './reelsBatch/MonthlyReelTemplate';
+import { MONTHLY_REELS } from './reelsBatch/monthlyReelsData';
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -24,6 +26,19 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="TaktisReelsSEO" component={TaktisReelsSEO} durationInFrames={960} fps={60} width={1080} height={1920} />
       <Composition id="TaktisReelsMitosFakta" component={TaktisReelsMitosFakta} durationInFrames={960} fps={60} width={1080} height={1920} />
       <Composition id="TaktisReels2027" component={TaktisReels2027} durationInFrames={780} fps={60} width={1080} height={1920} />
+
+      {MONTHLY_REELS.map((cfg) => (
+        <Composition
+          key={cfg.id}
+          id={cfg.id}
+          component={MonthlyReelTemplate}
+          durationInFrames={780}
+          fps={60}
+          width={1080}
+          height={1920}
+          defaultProps={{ config: cfg }}
+        />
+      ))}
     </>
   );
 };
