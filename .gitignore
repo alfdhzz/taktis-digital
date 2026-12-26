@@ -84,3 +84,8 @@ $RECYCLE.BIN/
 # ========================================================
 /video-ads/node_modules/
 /video-ads/out/
+
+# ========================================================
+# Dokumen Penawaran / Kontrak Klien Privat (Tetap di Lokal)
+# ========================================================
+/dokumen-klien/
