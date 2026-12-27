@@ -6,18 +6,29 @@ import { CONTACT_INFO, getWhatsAppUrl } from '@/constants/contact';
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden pt-16 pb-24 md:pt-24 md:pb-32 isolate">
-      {/* Ambient background glow murni CSS radial-gradient (100% aman di iOS Safari, bebas glitch black-box) */}
+    <section className="relative overflow-hidden pt-16 pb-24 md:pt-24 md:pb-32 isolate border-b border-surface-border/60">
+      {/* Full-bleed Architectural Glass Background Wallpaper */}
+      <div className="absolute inset-0 -z-20 pointer-events-none select-none">
+        <img
+          src="/img/hero-wallpaper.jpg"
+          alt=""
+          aria-hidden="true"
+          className="w-full h-full object-cover object-center opacity-55"
+        />
+      </div>
+
+      {/* Directional Navy Overlay for Effortless Readability & Seamless Bottom Blend */}
       <div
-        className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] pointer-events-none -z-10"
+        className="absolute inset-0 -z-10 pointer-events-none"
         style={{
-          background: 'radial-gradient(circle, rgba(44, 92, 147, 0.20) 0%, rgba(11, 34, 73, 0) 70%)',
+          background:
+            'linear-gradient(105deg, rgba(6, 17, 38, 0.88) 0%, rgba(11, 34, 73, 0.68) 52%, rgba(11, 34, 73, 0.42) 100%)',
         }}
       />
       <div
-        className="absolute top-0 right-0 w-[350px] h-[350px] pointer-events-none -z-10"
+        className="absolute inset-x-0 bottom-0 h-32 -z-10 pointer-events-none"
         style={{
-          background: 'radial-gradient(circle at top right, rgba(89, 133, 189, 0.14) 0%, rgba(11, 34, 73, 0) 70%)',
+          background: 'linear-gradient(to top, #0B2249 0%, rgba(11, 34, 73, 0) 100%)',
         }}
       />
 

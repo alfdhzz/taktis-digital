@@ -1,6 +1,5 @@
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
-import ExplainerVideo from '@/components/ExplainerVideo';
 import Services from '@/components/Services';
 import Pricing from '@/components/Pricing';
 import Workflow from '@/components/Workflow';
@@ -16,7 +15,6 @@ export default function Home() {
       <Navbar />
       <main className="flex-1">
         <Hero />
-        <ExplainerVideo />
         <Services />
         <Pricing />
         <Workflow />
