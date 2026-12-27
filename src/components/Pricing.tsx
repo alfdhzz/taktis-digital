@@ -38,18 +38,18 @@ const UMKM_PRICING_PLANS: PricingCard[] = [
     id: 'umkm-starter',
     name: 'UMKM Starter — Landing Page',
     subtitle: 'Cocok untuk usaha baru, kedai, jasa rumahan, atau promosi 1 produk fokus.',
-    price: 'Mulai Rp750.000',
-    estimatedTime: '3–5 Hari Kerja',
+    price: 'Mulai Rp300.000',
+    estimatedTime: '2–3 Hari Kerja',
     features: [
       '1 Halaman website lengkap & rapi di layar HP maupun laptop',
       'Gratis domain (.my.id) & server aktif 1 tahun',
       'Tombol langsung terhubung ke WhatsApp & Instagram',
       'Loading cepat & ringan diakses dari jaringan seluler',
-      'Selesai 3–5 hari kerja + 2x revisi',
+      'Selesai cepat 2–3 hari kerja + 1x revisi',
     ],
     ctaLabel: 'Pilih UMKM Starter',
     waLink:
-      'https://wa.me/6287804054071?text=Halo%20Taktis%20Digital%2C%20saya%20tertarik%20dengan%20paket%20UMKM%20Starter%20(Landing%20Page%20-%20Rp750rb)%20untuk%20usaha%20saya.',
+      'https://wa.me/6287804054071?text=Halo%20Taktis%20Digital%2C%20saya%20tertarik%20dengan%20paket%20UMKM%20Starter%20(Landing%20Page%20-%20Rp300rb)%20untuk%20usaha%20saya.',
   },
   {
     id: 'umkm-growth',
@@ -57,7 +57,7 @@ const UMKM_PRICING_PLANS: PricingCard[] = [
     badge: 'Paling Diminati',
     popular: true,
     subtitle: 'Cocok untuk kafe, bengkel, toko lokal, wedding/EO, atau klinik kecil.',
-    price: 'Mulai Rp1.500.000',
+    price: 'Mulai Rp1.300.000',
     estimatedTime: '5–7 Hari Kerja',
     features: [
       'Hingga 4 halaman (Beranda, Tentang, Katalog/Layanan, Kontak)',
@@ -68,7 +68,7 @@ const UMKM_PRICING_PLANS: PricingCard[] = [
     ],
     ctaLabel: 'Pilih UMKM Growth',
     waLink:
-      'https://wa.me/6287804054071?text=Halo%20Taktis%20Digital%2C%20saya%20tertarik%20dengan%20paket%20UMKM%20Growth%20(Katalog%20%26%20Profil%20-%20Rp1%2C5jt).%20Boleh%20konsultasi%3F',
+      'https://wa.me/6287804054071?text=Halo%20Taktis%20Digital%2C%20saya%20tertarik%20dengan%20paket%20UMKM%20Growth%20(Katalog%20%26%20Profil%20-%20Rp1%2C3jt).%20Boleh%20konsultasi%3F',
   },
   {
     id: 'umkm-custom',
