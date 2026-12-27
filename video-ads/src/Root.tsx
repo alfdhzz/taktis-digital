@@ -12,6 +12,7 @@ import { TaktisReelsMitosFakta } from './reels09/TaktisReelsMitosFakta';
 import { TaktisReels2027 } from './reels10/TaktisReels2027';
 import { MonthlyReelTemplate } from './reelsBatch/MonthlyReelTemplate';
 import { MONTHLY_REELS } from './reelsBatch/monthlyReelsData';
+import { TaktisWebExplainer } from './explainer/TaktisWebExplainer';
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -26,6 +27,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="TaktisReelsSEO" component={TaktisReelsSEO} durationInFrames={960} fps={60} width={1080} height={1920} />
       <Composition id="TaktisReelsMitosFakta" component={TaktisReelsMitosFakta} durationInFrames={960} fps={60} width={1080} height={1920} />
       <Composition id="TaktisReels2027" component={TaktisReels2027} durationInFrames={780} fps={60} width={1080} height={1920} />
+      <Composition id="TaktisWebExplainer" component={TaktisWebExplainer} durationInFrames={480} fps={30} width={1280} height={720} />
 
       {MONTHLY_REELS.map((cfg) => (
         <Composition
