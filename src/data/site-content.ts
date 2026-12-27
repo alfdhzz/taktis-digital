@@ -89,31 +89,31 @@ export const SERVICES: ServiceItem[] = [
 export const WORKFLOW: WorkflowStep[] = [
   {
     step: '01',
-    title: 'Konsultasi & Analisis Kebutuhan',
-    summary: 'Memahami tujuan bisnis dan spesifikasi teknis',
-    description: 'Kami mendengarkan target bisnis Anda, menentukan ruang lingkup proyek (scope), serta merumuskan arsitektur solusi teknis yang paling efisien tanpa fitur mubazir.',
-    points: ['Requirement Gathering & Scope Definition', 'Estimasi Timeline & Anggaran Transparan'],
+    title: 'Konsultasi Gratis & Pilih Paket',
+    summary: 'Diskusi santai via WhatsApp tanpa komitmen',
+    description: 'Ceritakan jenis usaha dan kebutuhan Anda. Kami bantu pilihkan paket yang paling pas — baik untuk UMKM maupun Perusahaan (PT) — lengkap dengan estimasi biaya dan waktu di awal.',
+    points: ['Pilih Paket UMKM atau Perusahaan (PT)', 'Estimasi Biaya & Waktu Jelas di Awal'],
   },
   {
     step: '02',
-    title: 'Desain & Wireframing Presisi',
-    summary: 'Struktur visual terarah tanpa template generik',
-    description: 'Merancang tata letak antarmuka (UI/UX) dengan pendekatan editorial modern, palet warna brand terkurasi, dan alur konversi pengunjung yang terukur.',
-    points: ['Bento Grid Layout & Tipografi Human-Crafted', 'Review & Persetujuan Mockup Interaktif'],
+    title: 'DP 50% & Kirim Materi',
+    summary: 'Pembayaran aman, materi simpel tidak ribet',
+    description: 'Setelah sepakat, lakukan DP 50% untuk mulai pengerjaan. Anda cukup mengirimkan logo, info singkat usaha/layanan, dan foto dasar — susunan teks dapat kami bantu rapikan.',
+    points: ['DP 50% Aman (Tersedia Invoice Resmi)', 'Cukup Kirim Logo, Info Usaha & Foto Dasar'],
   },
   {
     step: '03',
-    title: 'Pengembangan & Pengujian Ketat',
-    summary: 'Clean code dengan TypeScript & Tailwind',
-    description: 'Penulisan kode berskala industri menggunakan Next.js dan TypeScript. Melalui uji responsivitas multi-device, sanitasi keamanan, dan audit performa Lighthouse.',
-    points: ['Clean, Maintainable & Scalable Codebase', 'Lighthouse 95+ & Security Header Configuration'],
+    title: 'Pengerjaan & Tahap Revisi',
+    summary: 'Pantau progres & sesuaikan sampai pas',
+    description: 'Tim kami membangun website yang ringan, cepat, dan rapi dibuka di layar HP maupun laptop. Anda dapat melihat pratinjau hasilnya dan mengajukan revisi sesuai paket yang dipilih.',
+    points: ['Tampilan Rapi di Layar HP & Laptop', 'Tahap Cek Hasil & Revisi Sebelum Tayang'],
   },
   {
     step: '04',
-    title: 'Deployment & Serah Terima Penuh',
-    summary: 'Website live di Vercel dengan hak milik 100%',
-    description: 'Peluncuran website di cloud CDN global, serah terima kode sumber lengkap tanpa lock-in vendor, serta masa garansi pemeliharaan teknis pasca-rilis.',
-    points: ['Live Global CDN Deployment & SSL Aktif', '100% Full Source Code Ownership & Garansi'],
+    title: 'Pelunasan & Website Resmi Online',
+    summary: 'Aktif di domain sendiri & 100% hak milik',
+    description: 'Pelunasan 50% dilakukan saat website selesai dan siap tayang. Website langsung aktif di domain resmi Anda lengkap dengan keamanan HTTPS (SSL), 100% hak milik, dan garansi teknis.',
+    points: ['Domain Resmi & Keamanan HTTPS (SSL) Aktif', '100% Hak Milik Penuh & Garansi Teknis'],
   },
 ];
 
@@ -196,7 +196,7 @@ export const FOUNDERS: FounderItem[] = [
 export const FAQS: FaqItem[] = [
   {
     question: 'Berapa lama estimasi waktu pengerjaan sebuah proyek?',
-    answer: 'Untuk Website Company Profile standar, waktu pengerjaan berkisar antara 7 hingga 14 hari kerja. Untuk Custom Web Application atau solusi IT dengan fitur spesifik, estimasi waktu disesuaikan dengan kompleksitas alur kerja (biasanya 3–6 minggu). Seluruh linimasa disepakati di awal secara transparan.',
+    answer: 'Untuk paket UMKM Hemat (Landing Page) selesai cepat dalam 2–3 hari kerja, sedangkan UMKM Berkembang dan Company Profile PT berkisar 5–7 hari kerja (Corporate Pro dengan Admin mandiri 7–14 hari kerja). Untuk Custom Web App menyesuaikan kompleksitas fitur (biasanya 3–6 minggu). Seluruh jadwal disepakati secara transparan sejak awal.',
   },
   {
     question: 'Bagaimana skema pembayaran di Taktis Digital?',
