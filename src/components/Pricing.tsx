@@ -7,12 +7,17 @@ import {
   CreditCard,
   FolderCheck,
   FileDown,
+  FileText,
   Loader2,
   Clock,
+  Store,
+  Building2,
 } from 'lucide-react';
 
 const PRICELIST_PDF_PATH = '/dokumen/Daftar-Harga-Taktis-Digital.pdf';
 const PRICELIST_PDF_FILENAME = 'Daftar-Harga-Taktis-Digital.pdf';
+
+type SegmentKey = 'umkm' | 'corporate';
 
 interface PricingCard {
   id: string;
@@ -27,63 +32,123 @@ interface PricingCard {
   waLink: string;
 }
 
-const WEBSITE_PRICING_PLANS: PricingCard[] = [
+const UMKM_PRICING_PLANS: PricingCard[] = [
   {
-    id: 'starter',
-    name: 'Paket Starter — Landing Page',
-    subtitle: 'Cocok untuk UMKM, promosi produk, atau profil usaha baru.',
+    id: 'umkm-starter',
+    name: 'UMKM Starter — Landing Page',
+    subtitle: 'Cocok untuk usaha baru, kedai, jasa rumahan, atau promosi 1 produk fokus.',
     price: 'Mulai Rp750.000',
     estimatedTime: '3–5 Hari Kerja',
     features: [
       '1 Halaman website lengkap & rapi di layar HP maupun laptop',
-      'Gratis domain (.my.id / .com) & server aktif 1 tahun',
+      'Gratis domain (.my.id) & server aktif 1 tahun',
       'Tombol langsung terhubung ke WhatsApp & Instagram',
-      'Loading cepat & ringan diakses',
-      'Selesai dalam 3–5 hari kerja + 2x revisi',
+      'Loading cepat & ringan diakses dari jaringan seluler',
+      'Selesai 3–5 hari kerja + 2x revisi',
     ],
-    ctaLabel: 'Pilih Paket Starter',
+    ctaLabel: 'Pilih UMKM Starter',
     waLink:
-      'https://wa.me/6287804054071?text=Halo%20Taktis%20Digital%2C%20saya%20tertarik%20dengan%20Paket%20Starter%20(Landing%20Page)%20untuk%20bisnis%20saya.',
+      'https://wa.me/6287804054071?text=Halo%20Taktis%20Digital%2C%20saya%20tertarik%20dengan%20paket%20UMKM%20Starter%20(Landing%20Page%20-%20Rp750rb)%20untuk%20usaha%20saya.',
   },
   {
-    id: 'business',
-    name: 'Paket Business — Company Profile',
+    id: 'umkm-growth',
+    name: 'UMKM Growth — Katalog & Profil',
     badge: 'Paling Diminati',
     popular: true,
-    subtitle: 'Cocok untuk perusahaan, instansi, klinik, atau jasa profesional.',
+    subtitle: 'Cocok untuk kafe, bengkel, toko lokal, wedding/EO, atau klinik kecil.',
+    price: 'Mulai Rp1.500.000',
+    estimatedTime: '5–7 Hari Kerja',
+    features: [
+      'Hingga 4 halaman (Beranda, Tentang, Katalog/Layanan, Kontak)',
+      'Gratis domain (.com) & sertifikat keamanan SSL (HTTPS)',
+      'Tampilan katalog produk/menu rapi dengan tombol pesan ke WA',
+      'Terdaftar di pencarian Google (SEO Dasar) + Google Maps',
+      'Selesai 5–7 hari kerja + 2x revisi',
+    ],
+    ctaLabel: 'Pilih UMKM Growth',
+    waLink:
+      'https://wa.me/6287804054071?text=Halo%20Taktis%20Digital%2C%20saya%20tertarik%20dengan%20paket%20UMKM%20Growth%20(Katalog%20%26%20Profil%20-%20Rp1%2C5jt).%20Boleh%20konsultasi%3F',
+  },
+  {
+    id: 'umkm-pro',
+    name: 'UMKM Pro — Katalog Admin Mandiri',
+    subtitle: 'Cocok untuk UMKM berkembang yang ingin rutin update harga & foto produk sendiri.',
+    price: 'Mulai Rp2.500.000',
+    estimatedTime: '7–14 Hari Kerja',
+    features: [
+      'Hingga 6 halaman lengkap + halaman Admin ubah konten sendiri',
+      'Gratis domain (.com) & sertifikat keamanan SSL (HTTPS)',
+      'Fitur keranjang / format pesanan otomatis masuk ke WhatsApp',
+      'SEO Dasar Google + integrasi Google Maps & analitik',
+      'Selesai 7–14 hari kerja + 3x revisi & garansi 30 hari',
+    ],
+    ctaLabel: 'Pilih UMKM Pro',
+    waLink:
+      'https://wa.me/6287804054071?text=Halo%20Taktis%20Digital%2C%20saya%20tertarik%20dengan%20paket%20UMKM%20Pro%20(Katalog%20Admin%20Mandiri%20-%20Rp2%2C5jt).',
+  },
+];
+
+const CORPORATE_PRICING_PLANS: PricingCard[] = [
+  {
+    id: 'corporate-profile',
+    name: 'Corporate — Company Profile PT',
+    subtitle: 'Cocok untuk PT, CV, kontraktor, klinik, atau instansi yang butuh profil resmi.',
     price: 'Mulai Rp2.000.000',
     estimatedTime: '7–14 Hari Kerja',
     features: [
-      'Hingga 6 halaman (Beranda, Tentang, Layanan, Galeri/Portofolio, Kontak)',
+      'Hingga 6 halaman (Beranda, Tentang, Layanan, Proyek/Galeri, Kontak)',
       'Gratis domain (.com / .id) & sertifikat keamanan SSL (HTTPS)',
-      'Halaman Admin untuk ubah teks & foto secara mandiri',
-      'Terdaftar di pencarian Google (SEO Dasar) + Google Maps',
-      'Selesai dalam 7–14 hari kerja + 3x revisi',
+      'Halaman Admin mandiri untuk pembaruan berita, teks & foto',
+      'Terdaftar di Google (SEO Dasar) + integrasi Google Maps kantor',
+      'Termasuk 3x revisi & garansi teknis 30 hari',
     ],
-    ctaLabel: 'Pilih Paket Business',
+    ctaLabel: 'Pilih Company Profile',
     waLink:
-      'https://wa.me/6287804054071?text=Halo%20Taktis%20Digital%2C%20saya%20tertarik%20dengan%20Paket%20Business%20(Company%20Profile).%20Boleh%20konsultasi%20detailnya%3F',
+      'https://wa.me/6287804054071?text=Halo%20Taktis%20Digital%2C%20kami%20ingin%20konsultasi%20paket%20Corporate%20Company%20Profile%20PT%20(Mulai%20Rp2jt).',
   },
   {
-    id: 'custom',
-    name: 'Paket Custom — Web App & Project IT',
-    subtitle: 'Cocok untuk sistem operasional bisnis (Kasir, Inventaris, Keuangan, Booking).',
+    id: 'corporate-plus',
+    name: 'Corporate Plus — B2B & Multi-Bahasa',
+    badge: 'Rekomendasi PT',
+    popular: true,
+    subtitle: 'Cocok untuk perusahaan yang aktif tender, B2B, atau butuh profil ID & EN.',
+    price: 'Mulai Rp3.500.000',
+    estimatedTime: '10–18 Hari Kerja',
+    features: [
+      'Hingga 10 halaman + opsi dwibahasa (Indonesia & Inggris)',
+      'Halaman Admin mandiri + formulir permintaan penawaran (RFQ)',
+      'Integrasi unduh Company Profile / katalog PDF perusahaan',
+      'Konfigurasi email bisnis profesional & optimasi SEO korporat',
+      'Garansi pemeliharaan teknis 60 hari + 100% hak milik penuh',
+    ],
+    ctaLabel: 'Minta Penawaran B2B',
+    waLink:
+      'https://wa.me/6287804054071?text=Halo%20Taktis%20Digital%2C%20kami%20dari%20perusahaan%20ingin%20meminta%20penawaran%20paket%20Corporate%20Plus%20B2B%20(Mulai%20Rp3%2C5jt).',
+  },
+  {
+    id: 'corporate-custom',
+    name: 'Custom Web App & Sistem IT',
+    subtitle: 'Cocok untuk sistem operasional PT (Inventaris, Kasir/POS, Keuangan, Booking, ERP ringan).',
     price: 'Mulai Rp5.000.000',
     estimatedTime: '3–6 Minggu (Sesuai Fitur)',
     features: [
-      'Fitur & alur kerja dirancang khusus sesuai kebutuhan bisnis',
-      'Sistem login bertingkat (Owner, Admin, Staf)',
-      'Database aman & laporan otomatis',
+      'Fitur & alur kerja dirancang khusus mengikuti SOP perusahaan',
+      'Sistem login bertingkat (Direksi/Owner, Admin, Staf)',
+      'Database aman, ekspor laporan otomatis & kontrol hak akses',
+      'Dokumentasi serah terima & 100% hak milik kode sumber',
       'Garansi maintenance & dukungan teknis 1–3 bulan',
     ],
-    ctaLabel: 'Konsultasi Sistem via WA',
+    ctaLabel: 'Diskusi Sistem IT via WA',
     waLink:
-      'https://wa.me/6287804054071?text=Halo%20Taktis%20Digital%2C%20saya%20ingin%20diskusi%20pembuatan%20Paket%20Custom%20(Web%20App%20%2F%20Project%20IT).',
+      'https://wa.me/6287804054071?text=Halo%20Taktis%20Digital%2C%20kami%20ingin%20diskusi%20pembuatan%20Custom%20Web%20App%20%2F%20Sistem%20IT%20untuk%20perusahaan%20kami.',
   },
 ];
 
 export default function Pricing() {
+  const [activeSegment, setActiveSegment] = useState<SegmentKey>('umkm');
   const [isDownloading, setIsDownloading] = useState(false);
+
+  const activePlans = activeSegment === 'umkm' ? UMKM_PRICING_PLANS : CORPORATE_PRICING_PLANS;
 
   const handleDownloadPdf = async (e: React.MouseEvent<HTMLAnchorElement>) => {
     const ua = typeof navigator !== 'undefined' ? navigator.userAgent : '';
@@ -130,16 +195,16 @@ export default function Pricing() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-16 md:mb-20 gap-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 md:mb-14 gap-8">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-300 mb-3.5">
               Pilihan Investasi
             </p>
             <h2 className="text-2xl/[1.32] sm:text-3xl/[1.3] lg:text-[36px]/[1.28] font-bold text-white mb-5 font-heading">
-              Paket Harga Transparan Sesuai Kebutuhan Bisnis Anda.
+              Paket Harga Transparan Sesuai Skala Bisnis Anda.
             </h2>
             <p className="text-base text-brand-200/80 leading-[1.75]">
-              Investasi pasti tanpa biaya tersembunyi. Dapatkan website berkecepatan tinggi, tampilan rapi di semua perangkat, dan dukungan teknis terpercaya.
+              Pilih kategori yang sesuai — tersedia paket praktis &amp; hemat untuk UMKM maupun solusi korporat &amp; sistem IT khusus untuk perusahaan (PT/CV).
             </p>
           </div>
 
@@ -161,9 +226,53 @@ export default function Pricing() {
           </div>
         </div>
 
+        {/* Segment Switcher: UMKM vs Perusahaan (PT) */}
+        <div className="mb-12 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div
+            role="tablist"
+            aria-label="Kategori Paket Harga"
+            className="inline-grid grid-cols-2 p-1.5 rounded-xl bg-surface-card border border-surface-border w-full sm:w-auto"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeSegment === 'umkm'}
+              onClick={() => setActiveSegment('umkm')}
+              className={`inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg text-sm font-semibold transition-all duration-150 ${
+                activeSegment === 'umkm'
+                  ? 'bg-white text-brand-950 shadow-subtle'
+                  : 'text-slate-300 hover:text-white'
+              }`}
+            >
+              <Store className="w-4 h-4 shrink-0" />
+              <span>Untuk UMKM</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeSegment === 'corporate'}
+              onClick={() => setActiveSegment('corporate')}
+              className={`inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg text-sm font-semibold transition-all duration-150 ${
+                activeSegment === 'corporate'
+                  ? 'bg-white text-brand-950 shadow-subtle'
+                  : 'text-slate-300 hover:text-white'
+              }`}
+            >
+              <Building2 className="w-4 h-4 shrink-0" />
+              <span>Untuk Perusahaan (PT)</span>
+            </button>
+          </div>
+
+          <p className="text-xs text-slate-400">
+            {activeSegment === 'umkm'
+              ? 'Menampilkan paket ekonomis & cepat jadi untuk UMKM rintisan hingga berkembang.'
+              : 'Menampilkan solusi korporat, Company Profile resmi & Custom Web App untuk PT/CV.'}
+          </p>
+        </div>
+
         {/* Pricing Cards Grid (3 Columns on Desktop, 1 Column on Mobile) */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-9 items-stretch">
-          {WEBSITE_PRICING_PLANS.map((plan) => (
+          {activePlans.map((plan) => (
             <div
               key={plan.id}
               className={`flex flex-col justify-between rounded-2xl p-8 transition-all duration-200 ${
@@ -253,7 +362,7 @@ export default function Pricing() {
                   Sistem Pembayaran
                 </h4>
                 <p className="text-xs text-brand-200/90 leading-relaxed">
-                  DP 50% di awal pengerjaan, pelunasan 50% setelah website selesai dan siap online.
+                  DP 50% di awal pengerjaan, pelunasan 50% setelah website selesai dan siap online. Tersedia dokumen invoice &amp; penawaran resmi untuk PT/CV.
                 </p>
               </div>
             </div>
@@ -275,25 +384,40 @@ export default function Pricing() {
 
           </div>
 
-          {/* Bar Unduh Dokumen Katalog PDF */}
+          {/* Bar Unduh Dokumen Katalog PDF & Penawaran Resmi PT */}
           <div className="mt-6 pt-5 border-t border-surface-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <p className="text-xs text-brand-200/90">
-              Butuh dokumen penawaran resmi untuk dibagikan ke rekan bisnis atau diskusi tim internal?
+              {activeSegment === 'corporate'
+                ? 'Butuh Surat Penawaran Harga (Quotation PDF) resmi atas nama perusahaan Anda untuk pengajuan internal?'
+                : 'Butuh dokumen katalog harga resmi untuk dibagikan ke rekan bisnis atau diskusi tim internal?'}
             </p>
-            <a
-              href={PRICELIST_PDF_PATH}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={handleDownloadPdf}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-surface-dark hover:bg-white text-brand-200 hover:text-brand-950 border border-surface-border text-xs font-bold transition-all duration-150 shrink-0"
-            >
-              {isDownloading ? (
-                <Loader2 className="w-4 h-4 animate-spin shrink-0" />
-              ) : (
-                <FileDown className="w-4 h-4 shrink-0" />
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              {activeSegment === 'corporate' && (
+                <a
+                  href="https://wa.me/6287804054071?text=Halo%20Taktis%20Digital%2C%20kami%20ingin%20meminta%20Surat%20Penawaran%20Harga%20resmi%20(PDF)%20untuk%20perusahaan%20kami."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-brand-50 text-brand-950 text-xs font-bold transition-all duration-150"
+                >
+                  <FileText className="w-4 h-4 shrink-0" />
+                  <span>Minta Surat Penawaran PT</span>
+                </a>
               )}
-              <span>{isDownloading ? 'Mengunduh PDF...' : 'Unduh Katalog Harga (.PDF)'}</span>
-            </a>
+              <a
+                href={PRICELIST_PDF_PATH}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={handleDownloadPdf}
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-surface-dark hover:bg-white text-brand-200 hover:text-brand-950 border border-surface-border text-xs font-bold transition-all duration-150 shrink-0"
+              >
+                {isDownloading ? (
+                  <Loader2 className="w-4 h-4 animate-spin shrink-0" />
+                ) : (
+                  <FileDown className="w-4 h-4 shrink-0" />
+                )}
+                <span>{isDownloading ? 'Mengunduh PDF...' : 'Unduh Katalog Harga (.PDF)'}</span>
+              </a>
+            </div>
           </div>
         </div>
 
