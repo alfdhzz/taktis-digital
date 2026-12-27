@@ -24,6 +24,7 @@ interface PricingCard {
   name: string;
   badge?: string;
   popular?: boolean;
+  isCustom?: boolean;
   subtitle: string;
   price: string;
   estimatedTime: string;
@@ -70,21 +71,22 @@ const UMKM_PRICING_PLANS: PricingCard[] = [
       'https://wa.me/6287804054071?text=Halo%20Taktis%20Digital%2C%20saya%20tertarik%20dengan%20paket%20UMKM%20Growth%20(Katalog%20%26%20Profil%20-%20Rp1%2C5jt).%20Boleh%20konsultasi%3F',
   },
   {
-    id: 'umkm-pro',
-    name: 'UMKM Pro — Katalog Admin Mandiri',
-    subtitle: 'Cocok untuk UMKM berkembang yang ingin rutin update harga & foto produk sendiri.',
-    price: 'Mulai Rp2.500.000',
-    estimatedTime: '7–14 Hari Kerja',
+    id: 'umkm-custom',
+    name: 'UMKM Custom — Fitur Khusus',
+    isCustom: true,
+    subtitle: 'Cocok untuk UMKM yang butuh fitur tambahan seperti toko online, booking, atau Admin mandiri.',
+    price: 'Sesuai Kebutuhan',
+    estimatedTime: 'Menyesuaikan Fitur',
     features: [
-      'Hingga 6 halaman lengkap + halaman Admin ubah konten sendiri',
-      'Gratis domain (.com) & sertifikat keamanan SSL (HTTPS)',
-      'Fitur keranjang / format pesanan otomatis masuk ke WhatsApp',
-      'SEO Dasar Google + integrasi Google Maps & analitik',
-      'Selesai 7–14 hari kerja + 3x revisi & garansi 30 hari',
+      'Jumlah halaman & fitur dirancang khusus mengikuti alur usaha Anda',
+      'Opsi halaman Admin mandiri untuk ubah harga, stok & foto produk',
+      'Opsi keranjang belanja, hitung ongkir, atau reservasi otomatis ke WA',
+      'Gratis domain (.com), SSL (HTTPS) & optimasi SEO Dasar',
+      'Konsultasi fitur gratis + estimasi biaya transparan di awal',
     ],
-    ctaLabel: 'Pilih UMKM Pro',
+    ctaLabel: 'Konsultasi Fitur via WA',
     waLink:
-      'https://wa.me/6287804054071?text=Halo%20Taktis%20Digital%2C%20saya%20tertarik%20dengan%20paket%20UMKM%20Pro%20(Katalog%20Admin%20Mandiri%20-%20Rp2%2C5jt).',
+      'https://wa.me/6287804054071?text=Halo%20Taktis%20Digital%2C%20saya%20ingin%20konsultasi%20pembuatan%20website%20UMKM%20Custom%20dengan%20fitur%20khusus.',
   },
 ];
 
@@ -93,7 +95,7 @@ const CORPORATE_PRICING_PLANS: PricingCard[] = [
     id: 'corporate-profile',
     name: 'Corporate — Company Profile PT',
     subtitle: 'Cocok untuk PT, CV, kontraktor, klinik, atau instansi yang butuh profil resmi.',
-    price: 'Mulai Rp2.000.000',
+    price: 'Mulai Rp2.500.000',
     estimatedTime: '7–14 Hari Kerja',
     features: [
       'Hingga 6 halaman (Beranda, Tentang, Layanan, Proyek/Galeri, Kontak)',
@@ -104,7 +106,7 @@ const CORPORATE_PRICING_PLANS: PricingCard[] = [
     ],
     ctaLabel: 'Pilih Company Profile',
     waLink:
-      'https://wa.me/6287804054071?text=Halo%20Taktis%20Digital%2C%20kami%20ingin%20konsultasi%20paket%20Corporate%20Company%20Profile%20PT%20(Mulai%20Rp2jt).',
+      'https://wa.me/6287804054071?text=Halo%20Taktis%20Digital%2C%20kami%20ingin%20konsultasi%20paket%20Corporate%20Company%20Profile%20PT%20(Mulai%20Rp2%2C5jt).',
   },
   {
     id: 'corporate-plus',
@@ -112,7 +114,7 @@ const CORPORATE_PRICING_PLANS: PricingCard[] = [
     badge: 'Rekomendasi PT',
     popular: true,
     subtitle: 'Cocok untuk perusahaan yang aktif tender, B2B, atau butuh profil ID & EN.',
-    price: 'Mulai Rp3.500.000',
+    price: 'Mulai Rp4.500.000',
     estimatedTime: '10–18 Hari Kerja',
     features: [
       'Hingga 10 halaman + opsi dwibahasa (Indonesia & Inggris)',
@@ -123,24 +125,25 @@ const CORPORATE_PRICING_PLANS: PricingCard[] = [
     ],
     ctaLabel: 'Minta Penawaran B2B',
     waLink:
-      'https://wa.me/6287804054071?text=Halo%20Taktis%20Digital%2C%20kami%20dari%20perusahaan%20ingin%20meminta%20penawaran%20paket%20Corporate%20Plus%20B2B%20(Mulai%20Rp3%2C5jt).',
+      'https://wa.me/6287804054071?text=Halo%20Taktis%20Digital%2C%20kami%20dari%20perusahaan%20ingin%20meminta%20penawaran%20paket%20Corporate%20Plus%20B2B%20(Mulai%20Rp4%2C5jt).',
   },
   {
     id: 'corporate-custom',
     name: 'Custom Web App & Sistem IT',
+    isCustom: true,
     subtitle: 'Cocok untuk sistem operasional PT (Inventaris, Kasir/POS, Keuangan, Booking, ERP ringan).',
-    price: 'Mulai Rp5.000.000',
-    estimatedTime: '3–6 Minggu (Sesuai Fitur)',
+    price: 'Sesuai Kebutuhan',
+    estimatedTime: 'Menyesuaikan Lingkup Proyek',
     features: [
       'Fitur & alur kerja dirancang khusus mengikuti SOP perusahaan',
       'Sistem login bertingkat (Direksi/Owner, Admin, Staf)',
       'Database aman, ekspor laporan otomatis & kontrol hak akses',
-      'Dokumentasi serah terima & 100% hak milik kode sumber',
+      'Tersedia Surat Penawaran Resmi (PDF) & 100% hak milik kode sumber',
       'Garansi maintenance & dukungan teknis 1–3 bulan',
     ],
-    ctaLabel: 'Diskusi Sistem IT via WA',
+    ctaLabel: 'Diskusi & Minta Penawaran',
     waLink:
-      'https://wa.me/6287804054071?text=Halo%20Taktis%20Digital%2C%20kami%20ingin%20diskusi%20pembuatan%20Custom%20Web%20App%20%2F%20Sistem%20IT%20untuk%20perusahaan%20kami.',
+      'https://wa.me/6287804054071?text=Halo%20Taktis%20Digital%2C%20kami%20ingin%20diskusi%20%26%20minta%20penawaran%20pembuatan%20Custom%20Web%20App%20%2F%20Sistem%20IT%20untuk%20perusahaan%20kami.',
   },
 ];
 
@@ -299,7 +302,7 @@ export default function Pricing() {
                 {/* Price & Turnaround Display */}
                 <div className="pb-6 mb-7 border-b border-surface-border">
                   <span className="block text-xs font-medium text-slate-400 mb-1.5">
-                    Estimasi Investasi
+                    {plan.isCustom ? 'Penawaran Khusus' : 'Estimasi Investasi'}
                   </span>
                   <span className="block text-2xl sm:text-[28px] font-bold text-white font-heading">
                     {plan.price}
